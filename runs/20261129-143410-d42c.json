@@ -1,0 +1,24 @@
+{
+ "where": "tester",
+ "engine": "unsloth",
+ "mode": "loop",
+ "rounds": 2,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 20.0,
+ "theme": "",
+ "id": "20261129-143410-d42c",
+ "machine": "tester",
+ "state": "running",
+ "round": 1,
+ "proposed": 8,
+ "added": 5,
+ "supported": 0,
+ "created": "2026-11-29T14:34:10",
+ "updated": "2026-11-29T14:55:50",
+ "error": "",
+ "log": [
+  "14:49:52 round 1: 8 proposals from 4 worker(s)",
+  "14:55:50 round 1 1241.6s: 8 tested, 0 supported"
+ ]
+}

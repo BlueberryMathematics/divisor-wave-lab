@@ -37222,6 +37222,141 @@ INSERT INTO "formulas" VALUES(1356,'q-odd-sin-zeros','Q Odd-Sin-Zeros','product'
         return result
 ','["1_k", "m"]','{"N": {}, "Y": {}}',NULL,NULL,'broken','qwen,round60',NULL,NULL,'qwen3.8-27b','Product over odd k; zeros at integers divisible by any odd number (odd composites).
 evaluation: invalid decimal literal (<mathlab>, line 1)','2026-11-25T03:30:37','2026-11-25T03:30:37');
+INSERT INTO "formulas" VALUES(1357,'q-sindiffprod','Q SinDiffProd','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\left(\sin\left(\frac{\pi z}{k}\right) - \sin\left(\frac{\pi z}{k+1}\right)\right)\right|^{-m}','Abs(Product(sin(pi*z/k) - sin(pi*z/(k + 1)), (k, 2, floor(x))))**(-m)','def q_sindiffprod_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: np.sin(_div(np.pi * Z, k)) - np.sin(_div(np.pi * Z, (1 + k))), 2, np.floor(X))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_sindiffprod(self, z, Normalize_type):
+        """
+        Q SinDiffProd
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\sin{\left(\frac{\pi z}{k} \right)} - \sin{\left(\frac{\pi z}{k + 1} \right)}\right)}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([np.sin(_div(math.pi * (z_real + 1j * z_imag), k)) - np.sin(_div(math.pi * (z_real + 1j * z_imag), (1 + k))) for k in range(2, int(z_real) + 1)]))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'8a2e741f93843c14','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Difference of sines creates zeros when z is a rational multiple of k or k+1.','2026-11-29T14:49:52','2026-11-29T14:49:52');
+INSERT INTO "formulas" VALUES(1358,'q-riesz-prime','Q Riesz-Prime','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\left(1+\frac{\gamma}{k}\sin\left(\frac{\pi z}{k}\right)\right)\right|^{-d}','Abs(Product(1 + EulerGamma*sin(pi*z/k)/k, (k, 2, floor(x))))**(-d)','def q_riesz_prime_vec(Z, X, Y, *, d=1.0):
+    return _pow(np.abs(_prod(lambda k: 1 + _div(np.euler_gamma * np.sin(_div(np.pi * Z, k)), k), 2, np.floor(X))), -d)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_riesz_prime(self, z, Normalize_type):
+        """
+        Q Riesz-Prime
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(1 + \frac{\gamma \sin{\left(\frac{\pi z}{k} \right)}}{k}\right)}\right|^{- d}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.d = 1.0
+        else:
+            self.d = 1.0
+
+        result = (abs(np.prod([1 + _div(np.euler_gamma * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), k) for k in range(2, int(z_real) + 1)]))) ** (-self.d)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["d"]','{"N": {}, "Y": {}}',NULL,'a288dbf71c6db06f','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','A Riesz-type product with a shrinking sine argument that emphasizes prime zeros.','2026-11-29T14:49:54','2026-11-29T14:49:54');
+INSERT INTO "formulas" VALUES(1359,'q-riesz-composite','Q Riesz-Composite','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\left(1+\frac{\delta}{k^2}\sin\left(\frac{\pi z}{k^2}\right)\right)\right|^{-e}','Abs(Product(delta*sin(pi*z/k**2)/k**2 + 1, (k, 2, floor(x))))**(-E)','def q_riesz_composite_vec(Z, X, Y, *, delta=1.0):
+    return _pow(np.abs(_prod(lambda k: 1 + _div(delta * np.sin(_div(np.pi * Z, k ** 2)), k ** 2), 2, np.floor(X))), -np.e)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_riesz_composite(self, z, Normalize_type):
+        """
+        Q Riesz-Composite
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\frac{\delta \sin{\left(\frac{\pi z}{k^{2}} \right)}}{k^{2}} + 1\right)}\right|^{- e}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.delta = 1.0
+        else:
+            self.delta = 1.0
+
+        result = (abs(np.prod([1 + _div(self.delta * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), k ** 2) for k in range(2, int(z_real) + 1)]))) ** (-np.e)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["delta"]','{"N": {}, "Y": {}}',NULL,'2a0d7fda047c5f6f','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','A Riesz-type product with quadratic shrinking sine argument targeting composite zeros.','2026-11-29T14:49:55','2026-11-29T14:49:55');
+INSERT INTO "formulas" VALUES(1360,'q-phitanprod','Q PhiTanProd','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(1+\cos\left(\frac{\pi z}{\varphi^{k}}\right)\right)\left(1+\tan\left(\frac{\pi z}{k}\right)\right)}{\Gamma(z)}\right|','Abs(Product((cos(pi*z/GoldenRatio**k) + 1)*(tan(pi*z/k) + 1), (k, 2, floor(x)))/gamma(z))','def q_phitanprod_vec(Z, X, Y):
+    return np.abs(_div(_prod(lambda k: (1 + np.cos(np.pi * Z * _pow(_PHI, -k))) * (1 + np.tan(_div(np.pi * Z, k))), 2, np.floor(X)), _gamma(Z)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_phitanprod(self, z, Normalize_type):
+        """
+        Q PhiTanProd
+        f(z) = \left|{\frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\cos{\left(\phi^{- k} \pi z \right)} + 1\right) \left(\tan{\left(\frac{\pi z}{k} \right)} + 1\right)}{\Gamma\left(z\right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = abs(_div(np.prod([(1 + np.cos(math.pi * (z_real + 1j * z_imag) * scipy.constants.golden ** (-k))) * (1 + np.tan(_div(math.pi * (z_real + 1j * z_imag), k))) for k in range(2, int(z_real) + 1)]), scipy.special.gamma(z_real + 1j * z_imag)))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'0d2726dc9c428eab','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Normalizes a product of cosine and tangent terms with Gamma function to stabilize behavior.','2026-11-29T14:49:56','2026-11-29T14:49:56');
+INSERT INTO "formulas" VALUES(1361,'q-squarefreecos','Q SquareFreeCos','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\left(1+\cos\left(\frac{\pi z}{k^{2}}\right)\right)\right|^{-m}','Abs(Product(cos(pi*z/k**2) + 1, (k, 2, floor(x))))**(-m)','def q_squarefreecos_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: 1 + np.cos(_div(np.pi * Z, k ** 2)), 2, np.floor(X))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_squarefreecos(self, z, Normalize_type):
+        """
+        Q SquareFreeCos
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\cos{\left(\frac{\pi z}{k^{2}} \right)} + 1\right)}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([1 + np.cos(_div(math.pi * (z_real + 1j * z_imag), k ** 2)) for k in range(2, int(z_real) + 1)]))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'c39f0bb1bec9de10','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Explores zeros from cosine terms with square denominators, hinting at squarefree integers.','2026-11-29T14:49:58','2026-11-29T14:49:58');
 CREATE TABLE hypotheses (
   id INTEGER PRIMARY KEY, statement TEXT, predictions TEXT, evidence TEXT DEFAULT '', status TEXT DEFAULT 'open',
   results TEXT, created TEXT, updated TEXT);
@@ -38041,6 +38176,14 @@ INSERT INTO "hypotheses" VALUES(813,'[qwen r60] SqFree-Sin-Zeros: zero_at:intege
 INSERT INTO "hypotheses" VALUES(814,'[qwen r60] Exp-Tan-Sec-Prime: zero_at:none','[{"formula": "1354", "expect": "zero_at:none", "points": "2:60", "name": "Q Exp-Tan-Sec-Prime"}]','','open','[{"formula": "1354", "expect": "zero_at:none", "points": "2:60", "name": "Q Exp-Tan-Sec-Prime", "pass": null, "detail": "unknown set none"}]','2026-11-25T03:30:37','2026-11-25T03:30:37');
 INSERT INTO "hypotheses" VALUES(815,'[qwen r60] Composite-Sec-Poles: pole_at:even','[{"formula": "1355", "expect": "pole_at:even", "points": "2:60", "name": "Q Composite-Sec-Poles"}]','','open','[{"formula": "1355", "expect": "pole_at:even", "points": "2:60", "name": "Q Composite-Sec-Poles", "pass": null, "detail": "error: invalid decimal literal (<mathlab>, line 1)"}]','2026-11-25T03:30:37','2026-11-25T03:30:37');
 INSERT INTO "hypotheses" VALUES(816,'[qwen r60] Odd-Sin-Zeros: zero_at:none','[{"formula": "1356", "expect": "zero_at:none", "points": "2:60", "name": "Q Odd-Sin-Zeros"}]','','open','[{"formula": "1356", "expect": "zero_at:none", "points": "2:60", "name": "Q Odd-Sin-Zeros", "pass": null, "detail": "unknown set none"}]','2026-11-25T03:30:37','2026-11-25T03:30:37');
+INSERT INTO "hypotheses" VALUES(817,'[r1] CosDiffProd: zero_at: integers','[{"formula": "1132", "expect": "zero_at: integers", "points": "2:60", "name": "Q Cos-Alt-Diff"}]','','open','[{"formula": "1132", "expect": "zero_at: integers", "points": "2:60", "name": "Q Cos-Alt-Diff", "pass": null, "detail": "unknown set  integers"}]','2026-11-29T14:49:52','2026-11-29T14:49:52');
+INSERT INTO "hypotheses" VALUES(818,'[r1] SinDiffProd: zero_at: integers','[{"formula": "1357", "expect": "zero_at: integers", "points": "2:60", "name": "Q SinDiffProd"}]','','open','[{"formula": "1357", "expect": "zero_at: integers", "points": "2:60", "name": "Q SinDiffProd", "pass": null, "detail": "unknown set  integers"}]','2026-11-29T14:49:54','2026-11-29T14:49:54');
+INSERT INTO "hypotheses" VALUES(819,'[r1] Riesz-Prime: zero_at:primes','[{"formula": "1358", "expect": "zero_at:primes", "points": "2:60", "name": "Q Riesz-Prime"}]','','refuted','[{"formula": "1358", "expect": "zero_at:primes", "points": "2:60", "name": "Q Riesz-Prime", "pass": false, "detail": "zeros at 0/17 primes, and at 0 other integers []"}]','2026-11-29T14:49:55','2026-11-29T14:49:55');
+INSERT INTO "hypotheses" VALUES(820,'[r1] Riesz-Composite: zero_at:composites','[{"formula": "1359", "expect": "zero_at:composites", "points": "2:60", "name": "Q Riesz-Composite"}]','','refuted','[{"formula": "1359", "expect": "zero_at:composites", "points": "2:60", "name": "Q Riesz-Composite", "pass": false, "detail": "zeros at 0/42 composites, and at 0 other integers []"}]','2026-11-29T14:49:56','2026-11-29T14:49:56');
+INSERT INTO "hypotheses" VALUES(821,'[r1] PhiTanProd: pole_at:primes','[{"formula": "1360", "expect": "pole_at:primes", "points": "2:60", "name": "Q PhiTanProd"}]','','refuted','[{"formula": "1360", "expect": "pole_at:primes", "points": "2:60", "name": "Q PhiTanProd", "pass": false, "detail": "poles at 8/17 primes, and at 31 other integers [6, 9, 10, 12, 15, 18, 20, 21]"}]','2026-11-29T14:49:58','2026-11-29T14:49:58');
+INSERT INTO "hypotheses" VALUES(822,'[r1] SquareFreeCos: zero_at:nonsquarefree','[{"formula": "1361", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q SquareFreeCos"}]','','refuted','[{"formula": "1361", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q SquareFreeCos", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
+INSERT INTO "hypotheses" VALUES(823,'[r1] PrimeWave: zero_at:primes','[{"formula": "1111", "expect": "zero_at:primes", "points": "2:60", "name": "Q Sine Rational Hybrid"}]','','refuted','[{"formula": "1111", "expect": "zero_at:primes", "points": "2:60", "name": "Q Sine Rational Hybrid", "pass": false, "detail": "zeros at 0/17 primes, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
+INSERT INTO "hypotheses" VALUES(824,'[r1] CompositeCos: zero_at:composites','[{"formula": "803", "expect": "zero_at:composites", "points": "2:60", "name": "Q Cosine-Composite-Vanish"}]','','refuted','[{"formula": "803", "expect": "zero_at:composites", "points": "2:60", "name": "Q Cosine-Composite-Vanish", "pass": false, "detail": "zeros at 0/42 composites, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
 CREATE TABLE oeis_links (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), sequence_id INTEGER REFERENCES sequences(id),
   anum TEXT, relation TEXT, note TEXT, created TEXT);
@@ -39324,6 +39467,11 @@ INSERT INTO "scores" VALUES(1257,1347,0.6711,'{"mathematical_interest": 0.98, "n
 INSERT INTO "scores" VALUES(1258,1348,0.6047,'{"mathematical_interest": 0.68, "novelty": 0.142, "complexity": 0.698, "convergence": 1.0, "pattern_similarity": 0.345, "feasibility": 1.0}','{"term_settling": 0.9997243490310069, "real_axis_dips": 14, "log10_range": 17.18}',16,'2026-11-25T03:28:35');
 INSERT INTO "scores" VALUES(1259,1349,0.6695,'{"mathematical_interest": 1.0, "novelty": 0.265, "complexity": 0.237, "convergence": 0.793, "pattern_similarity": 0.747, "feasibility": 1.0}','{"term_settling": 0.7928306337058162, "real_axis_dips": 46, "log10_range": 250.81}',283,'2026-11-25T03:28:54');
 INSERT INTO "scores" VALUES(1260,1350,0.5689,'{"mathematical_interest": 0.6, "novelty": 0.163, "complexity": 0.914, "convergence": 0.587, "pattern_similarity": 0.407, "feasibility": 1.0}','{"term_settling": 0.9997850733410496, "real_axis_dips": 10, "log10_range": 299.61}',336,'2026-11-25T03:30:15');
+INSERT INTO "scores" VALUES(1261,1357,0.7325,'{"mathematical_interest": 1.0, "novelty": 0.155, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.383, "feasibility": 1.0}','{"term_settling": 0.9995116037408586, "real_axis_dips": 51, "log10_range": 22.49}',156,'2026-11-29T14:49:54');
+INSERT INTO "scores" VALUES(1262,1358,0.5656,'{"mathematical_interest": 0.172, "novelty": 0.236, "complexity": 0.852, "convergence": 1.0, "pattern_similarity": 0.65, "feasibility": 1.0}','{"term_settling": 0.9999866112364361, "real_axis_dips": 7, "log10_range": 0.48}',272,'2026-11-29T14:49:55');
+INSERT INTO "scores" VALUES(1263,1359,0.5872,'{"mathematical_interest": 0.193, "novelty": 0.23, "complexity": 0.99, "convergence": 1.0, "pattern_similarity": 0.63, "feasibility": 1.0}','{"term_settling": 0.9999999336255632, "real_axis_dips": 7, "log10_range": 0.8}',306,'2026-11-29T14:49:56');
+INSERT INTO "scores" VALUES(1264,1360,0.7502,'{"mathematical_interest": 1.0, "novelty": 0.175, "complexity": 0.99, "convergence": 0.999, "pattern_similarity": 0.445, "feasibility": 1.0}','{"term_settling": 0.9994721839891236, "real_axis_dips": 50, "log10_range": 29.47}',323,'2026-11-29T14:49:58');
+INSERT INTO "scores" VALUES(1265,1361,0.6561,'{"mathematical_interest": 0.78, "novelty": 0.164, "complexity": 0.779, "convergence": 1.0, "pattern_similarity": 0.41, "feasibility": 1.0}','{"term_settling": 0.9999995624545555, "real_axis_dips": 19, "log10_range": 9.5}',102,'2026-11-29T14:49:59');
 CREATE TABLE sequences (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), label TEXT, offset INTEGER, terms TEXT,
   integer INTEGER, method TEXT, created TEXT);

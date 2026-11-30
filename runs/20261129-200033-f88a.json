@@ -1,0 +1,26 @@
+{
+ "where": "tester",
+ "engine": "claude",
+ "mode": "orchestrate",
+ "rounds": 3,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 40.0,
+ "theme": "build on ids 1378 (zeros exactly at primes) and 1379 (zeros exactly at squarefree n): variants that isolate prime powers or semiprimes",
+ "id": "20261129-200033-f88a",
+ "machine": "tester",
+ "state": "running",
+ "round": 1,
+ "proposed": 8,
+ "added": 6,
+ "supported": 0,
+ "created": "2026-11-29T20:00:33",
+ "updated": "2026-11-29T20:03:27",
+ "error": "",
+ "log": [
+  "20:01:40 claude orchestrating (3 rounds x 4 workers)",
+  "20:01:44 $ lab show-formula 1378; lab show-formula 1379; lab list-hypotheses --status supported",
+  "20:01:53 $ lab --help; lab add-and-test --help; lab search-formulas \"semiprime\"; lab search-formulas \"prime power\"",
+  "20:02:14 $ lab propose-batch \"Sieve ratios sin(pi z) / prod_k f_k(z) whose zero order at integer n is 1 minus a divisor count, building on ids 1378 (zeros exactly at primes: sin(pi z)/prod sin(pi z/k)/(z-k)) and"
+ ]
+}

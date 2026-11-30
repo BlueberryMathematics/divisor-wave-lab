@@ -1,0 +1,21 @@
+{
+ "where": "tester",
+ "engine": "claude",
+ "mode": "orchestrate",
+ "rounds": 3,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 40.0,
+ "theme": "build on ids 1378 (zeros exactly at primes) and 1379 (zeros exactly at squarefree n): variants that isolate prime powers or semiprimes",
+ "id": "20261129-200033-f88a",
+ "machine": "leos-macbook-pro",
+ "state": "requested",
+ "round": 0,
+ "proposed": 0,
+ "added": 0,
+ "supported": 0,
+ "created": "2026-11-29T20:00:33",
+ "updated": "",
+ "error": "",
+ "log": []
+}

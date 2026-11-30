@@ -37357,6 +37357,90 @@ INSERT INTO "formulas" VALUES(1361,'q-squarefreecos','Q SquareFreeCos','product'
 
         return result
 ','["m"]','{"N": {}, "Y": {}}',NULL,'c39f0bb1bec9de10','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Explores zeros from cosine terms with square denominators, hinting at squarefree integers.','2026-11-29T14:49:58','2026-11-29T14:49:58');
+INSERT INTO "formulas" VALUES(1362,'q-tanratio','Q TanRatio','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\tan\left(\frac{\pi z}{k}\right)}{\prod_{k=2}^{\lfloor x\rfloor}\tan\left(\frac{\pi k}{k}\right)}\right|^{-m}','Abs(Product(tan(pi*z/k), (k, 2, floor(x)))/Product(0, (k, 2, floor(x))))**(-m)','def q_tanratio_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: np.tan(_div(np.pi * Z, k)), 2, np.floor(X)), _prod(lambda k: 0, 2, np.floor(X)))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_tanratio(self, z, Normalize_type):
+        """
+        Q TanRatio
+        f(z) = \left|{\frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \tan{\left(\frac{\pi z}{k} \right)}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} 0}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([np.tan(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]), np.prod([0 for k in range(2, int(z_real) + 1)])))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'16532ad24f823824','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Uses linear arguments in tangent with self-normalizing denominator.','2026-11-29T19:50:49','2026-11-29T19:50:49');
+INSERT INTO "formulas" VALUES(1363,'q-tanriesz','Q TanRiesz','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(1+\tan\left(\pi z k\right)\right)}{\Gamma(z)}\right|^{-m}','Abs(Product(tan(pi*k*z) + 1, (k, 2, floor(x)))/gamma(z))**(-m)','def q_tanriesz_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: 1 + np.tan(np.pi * Z * k), 2, np.floor(X)), _gamma(Z))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_tanriesz(self, z, Normalize_type):
+        """
+        Q TanRiesz
+        f(z) = \left|{\frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\tan{\left(\pi k z \right)} + 1\right)}{\Gamma\left(z\right)}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([1 + np.tan(math.pi * (z_real + 1j * z_imag) * k) for k in range(2, int(z_real) + 1)]), scipy.special.gamma(z_real + 1j * z_imag)))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'d3d3a2456ba16a9e','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Normalizes the tan product with Gamma(z) to stabilize behavior near poles','2026-11-29T19:50:51','2026-11-29T19:50:51');
+INSERT INTO "formulas" VALUES(1364,'q-compositetansieve','Q CompositeTanSieve','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\tan\left(\frac{\pi z}{k}\right)}{\prod_{j=1}^{\lfloor x/2\rfloor}\left(1-\frac{z}{2j}\right)}\right|^{-m}','Abs(Product(tan(pi*z/k), (k, 2, floor(x)))/Product(1 - z/(2*j), (j, 1, floor(x/2))))**(-m)','def q_compositetansieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: np.tan(_div(np.pi * Z, k)), 2, np.floor(X)), _prod(lambda j: 1 + _div(-1 * Z, 2 * j), 1, np.floor(_div(1 * X, 2))))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_compositetansieve(self, z, Normalize_type):
+        """
+        Q CompositeTanSieve
+        f(z) = \left|{\frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \tan{\left(\frac{\pi z}{k} \right)}}{\prod_{j=1}^{\left\lfloor{\frac{x}{2}}\right\rfloor} \left(1 - \frac{z}{2 j}\right)}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([np.tan(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]), np.prod([1 + _div(-1 * (z_real + 1j * z_imag), 2 * j) for j in range(1, int(math.floor(_div(1 * z_real, 2))) + 1)])))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'18ec2a98d5abde24','compiles','qwen,round1',NULL,NULL,'Qwen3-8B-GGUF','Uses tan and even linear factors to isolate composite behavior.','2026-11-29T19:50:52','2026-11-29T19:50:52');
 CREATE TABLE hypotheses (
   id INTEGER PRIMARY KEY, statement TEXT, predictions TEXT, evidence TEXT DEFAULT '', status TEXT DEFAULT 'open',
   results TEXT, created TEXT, updated TEXT);
@@ -38184,6 +38268,14 @@ INSERT INTO "hypotheses" VALUES(821,'[r1] PhiTanProd: pole_at:primes','[{"formul
 INSERT INTO "hypotheses" VALUES(822,'[r1] SquareFreeCos: zero_at:nonsquarefree','[{"formula": "1361", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q SquareFreeCos"}]','','refuted','[{"formula": "1361", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q SquareFreeCos", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
 INSERT INTO "hypotheses" VALUES(823,'[r1] PrimeWave: zero_at:primes','[{"formula": "1111", "expect": "zero_at:primes", "points": "2:60", "name": "Q Sine Rational Hybrid"}]','','refuted','[{"formula": "1111", "expect": "zero_at:primes", "points": "2:60", "name": "Q Sine Rational Hybrid", "pass": false, "detail": "zeros at 0/17 primes, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
 INSERT INTO "hypotheses" VALUES(824,'[r1] CompositeCos: zero_at:composites','[{"formula": "803", "expect": "zero_at:composites", "points": "2:60", "name": "Q Cosine-Composite-Vanish"}]','','refuted','[{"formula": "803", "expect": "zero_at:composites", "points": "2:60", "name": "Q Cosine-Composite-Vanish", "pass": false, "detail": "zeros at 0/42 composites, and at 0 other integers []"}]','2026-11-29T14:49:59','2026-11-29T14:49:59');
+INSERT INTO "hypotheses" VALUES(825,'[r1] DoubleSinProd: zero_at: composites','[{"formula": "792", "expect": "zero_at: composites", "points": "2:60", "name": "Q Dual-Sin-Double"}]','','open','[{"formula": "792", "expect": "zero_at: composites", "points": "2:60", "name": "Q Dual-Sin-Double", "pass": null, "detail": "unknown set  composites"}]','2026-11-29T19:50:49','2026-11-29T19:50:49');
+INSERT INTO "hypotheses" VALUES(826,'[r1] DoubleCosProd: zero_at: integers','[{"formula": "793", "expect": "zero_at: integers", "points": "2:60", "name": "Q Dual-Cos-Double"}]','','open','[{"formula": "793", "expect": "zero_at: integers", "points": "2:60", "name": "Q Dual-Cos-Double", "pass": null, "detail": "unknown set  integers"}]','2026-11-29T19:50:49','2026-11-29T19:50:49');
+INSERT INTO "hypotheses" VALUES(827,'[r1] TanGamma: pole_at:composites','[{"formula": "1292", "expect": "pole_at:composites", "points": "2:60", "name": "Q Ratio-Tan-Fact-Gamma"}]','','refuted','[{"formula": "1292", "expect": "pole_at:composites", "points": "2:60", "name": "Q Ratio-Tan-Fact-Gamma", "pass": false, "detail": "poles at 13/42 composites, and at 1 other integers [2]"}]','2026-11-29T19:50:49','2026-11-29T19:50:49');
+INSERT INTO "hypotheses" VALUES(828,'[r1] TanRatio: zero_at:primes','[{"formula": "1362", "expect": "zero_at:primes", "points": "2:60", "name": "Q TanRatio"}]','','refuted','[{"formula": "1362", "expect": "zero_at:primes", "points": "2:60", "name": "Q TanRatio", "pass": false, "detail": "zeros at 0/17 primes, and at 0 other integers []"}]','2026-11-29T19:50:51','2026-11-29T19:50:51');
+INSERT INTO "hypotheses" VALUES(829,'[r1] TanRiesz: pole_at:primes','[{"formula": "1363", "expect": "pole_at:primes", "points": "2:60", "name": "Q TanRiesz"}]','','refuted','[{"formula": "1363", "expect": "pole_at:primes", "points": "2:60", "name": "Q TanRiesz", "pass": false, "detail": "poles at 4/17 primes, and at 15 other integers [42, 44, 45, 46, 48, 49, 50, 51]"}]','2026-11-29T19:50:52','2026-11-29T19:50:52');
+INSERT INTO "hypotheses" VALUES(830,'[r1] TanSelf: zero_at:integer','[{"formula": "1181", "expect": "zero_at:integer", "points": "2:60", "name": "Q Riesz-Tan-Double-NKProd"}]','','open','[{"formula": "1181", "expect": "zero_at:integer", "points": "2:60", "name": "Q Riesz-Tan-Double-NKProd", "pass": null, "detail": "unknown set integer"}]','2026-11-29T19:50:52','2026-11-29T19:50:52');
+INSERT INTO "hypotheses" VALUES(831,'[r1] PrimeTanSieve: pole_at:primes','[{"formula": "1246", "expect": "pole_at:primes", "points": "2:60", "name": "Q Tan-Prime-Sieve-Clean"}]','','refuted','[{"formula": "1246", "expect": "pole_at:primes", "points": "2:60", "name": "Q Tan-Prime-Sieve-Clean", "pass": false, "detail": "poles at 1/17 primes, and at 29 other integers [4, 6, 8, 10, 12, 14, 16, 18]"}]','2026-11-29T19:50:52','2026-11-29T19:50:52');
+INSERT INTO "hypotheses" VALUES(832,'[r1] CompositeTanSieve: pole_at:composites','[{"formula": "1364", "expect": "pole_at:composites", "points": "2:60", "name": "Q CompositeTanSieve"}]','','refuted','[{"formula": "1364", "expect": "pole_at:composites", "points": "2:60", "name": "Q CompositeTanSieve", "pass": false, "detail": "poles at 29/42 composites, and at 0 other integers []"}]','2026-11-29T19:50:53','2026-11-29T19:50:53');
 CREATE TABLE oeis_links (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), sequence_id INTEGER REFERENCES sequences(id),
   anum TEXT, relation TEXT, note TEXT, created TEXT);
@@ -39472,6 +39564,9 @@ INSERT INTO "scores" VALUES(1262,1358,0.5656,'{"mathematical_interest": 0.172, "
 INSERT INTO "scores" VALUES(1263,1359,0.5872,'{"mathematical_interest": 0.193, "novelty": 0.23, "complexity": 0.99, "convergence": 1.0, "pattern_similarity": 0.63, "feasibility": 1.0}','{"term_settling": 0.9999999336255632, "real_axis_dips": 7, "log10_range": 0.8}',306,'2026-11-29T14:49:56');
 INSERT INTO "scores" VALUES(1264,1360,0.7502,'{"mathematical_interest": 1.0, "novelty": 0.175, "complexity": 0.99, "convergence": 0.999, "pattern_similarity": 0.445, "feasibility": 1.0}','{"term_settling": 0.9994721839891236, "real_axis_dips": 50, "log10_range": 29.47}',323,'2026-11-29T14:49:58');
 INSERT INTO "scores" VALUES(1265,1361,0.6561,'{"mathematical_interest": 0.78, "novelty": 0.164, "complexity": 0.779, "convergence": 1.0, "pattern_similarity": 0.41, "feasibility": 1.0}','{"term_settling": 0.9999995624545555, "real_axis_dips": 19, "log10_range": 9.5}',102,'2026-11-29T14:49:59');
+INSERT INTO "scores" VALUES(1266,1362,0.4563,'{"mathematical_interest": 0.0, "novelty": 0.633, "complexity": 0.779, "convergence": 1.0, "pattern_similarity": 0.42, "feasibility": 0.0}','{"term_settling": 1.0, "real_axis_dips": 0, "log10_range": 0.0}',16,'2026-11-29T19:50:51');
+INSERT INTO "scores" VALUES(1267,1363,0.5499,'{"mathematical_interest": 1.0, "novelty": 0.129, "complexity": 0.852, "convergence": 0.0, "pattern_similarity": 0.309, "feasibility": 1.0}','{"term_settling": 1.739868260454694e-16, "real_axis_dips": 123, "log10_range": 34.93}',401,'2026-11-29T19:50:52');
+INSERT INTO "scores" VALUES(1268,1364,0.7974,'{"mathematical_interest": 0.98, "novelty": 0.249, "complexity": 0.99, "convergence": 1.0, "pattern_similarity": 0.694, "feasibility": 1.0}','{"term_settling": 0.999921103003356, "real_axis_dips": 29, "log10_range": 19.34}',360,'2026-11-29T19:50:53');
 CREATE TABLE sequences (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), label TEXT, offset INTEGER, terms TEXT,
   integer INTEGER, method TEXT, created TEXT);

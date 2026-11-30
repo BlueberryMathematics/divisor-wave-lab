@@ -1,0 +1,21 @@
+{
+ "where": "tester",
+ "engine": "claude",
+ "mode": "orchestrate",
+ "rounds": 3,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 45.0,
+ "theme": "divisibility sieves prod sin(pi z/g(k)) with new integer-valued g(k): where exactly do the zeros land?",
+ "id": "20261129-195025-43e1",
+ "machine": "leos-macbook-pro",
+ "state": "requested",
+ "round": 0,
+ "proposed": 0,
+ "added": 0,
+ "supported": 0,
+ "created": "2026-11-29T19:50:25",
+ "updated": "",
+ "error": "",
+ "log": []
+}

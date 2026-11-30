@@ -38248,6 +38248,616 @@ INSERT INTO "formulas" VALUES(1394,'q-square-free-sieve','Q Square-Free Sieve','
 
         return result
 ','["beta", "m"]','{"N": {}, "Y": {}}',NULL,'313c20660b9cc454','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Uses square denominators to isolate squarefree zeros.','2026-11-29T20:03:04','2026-11-29T20:03:04');
+INSERT INTO "formulas" VALUES(1395,'q-calib-sin','Q Calib sin','function','qwen','\sin(\pi z)','sin(pi*z)','def q_calib_sin_vec(Z, X, Y):
+    return np.sin(np.pi * Z)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_calib_sin(self, z, Normalize_type):
+        """
+        Q Calib sin
+        f(z) = \sin{\left(\pi z \right)}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = np.sin(math.pi * (z_real + 1j * z_imag))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'0323387dcc143a9a','compiles','qwen,round0',NULL,NULL,'chat','','2026-11-29T20:04:17','2026-11-29T20:04:17');
+INSERT INTO "formulas" VALUES(1396,'q-prime-power-sieve','Q Prime-Power Sieve','product','qwen','\frac{\sin(\pi z)^3\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{k^2}\right)^2}{\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{k}\right)}','sin(pi*z)**3*Product(sin(pi*z/k**2)**2, (k, 2, floor(x)))/Product(sin(pi*z/k), (k, 2, floor(x)))','def q_prime_power_sieve_vec(Z, X, Y):
+    return _div(_pow(np.sin(np.pi * Z), 3) * _prod(lambda k: _pow(np.sin(_div(np.pi * Z, k ** 2)), 2), 2, np.floor(X)), _prod(lambda k: np.sin(_div(np.pi * Z, k)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_power_sieve(self, z, Normalize_type):
+        """
+        Q Prime-Power Sieve
+        f(z) = \frac{\sin^{3}{\left(\pi z \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin^{2}{\left(\frac{\pi z}{k^{2}} \right)}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin{\left(\frac{\pi z}{k} \right)}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div((np.sin(math.pi * (z_real + 1j * z_imag))) ** 3 * np.prod([(np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 2 for k in range(2, int(z_real) + 1)]), np.prod([np.sin(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'d2394b19458675de','compiles','qwen,round0',NULL,NULL,'chat','order 3-tau(n)+2#{k:k^2|n}: 1 at p^odd, 2 at p^even, <=0 at non-prime-powers','2026-11-29T20:04:29','2026-11-29T20:04:29');
+INSERT INTO "formulas" VALUES(1397,'q-prime-power-sieve-ii','Q Prime-Power Sieve II','product','qwen','\frac{\sin(\pi z)^5\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{k^2}\right)^4}{\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{k}\right)^2}','sin(pi*z)**5*Product(sin(pi*z/k**2)**4, (k, 2, floor(x)))/Product(sin(pi*z/k)**2, (k, 2, floor(x)))','def q_prime_power_sieve_ii_vec(Z, X, Y):
+    return _div(_pow(np.sin(np.pi * Z), 5) * _prod(lambda k: _pow(np.sin(_div(np.pi * Z, k ** 2)), 4), 2, np.floor(X)), _prod(lambda k: _pow(np.sin(_div(np.pi * Z, k)), 2), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_power_sieve_ii(self, z, Normalize_type):
+        """
+        Q Prime-Power Sieve II
+        f(z) = \frac{\sin^{5}{\left(\pi z \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin^{4}{\left(\frac{\pi z}{k^{2}} \right)}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin^{2}{\left(\frac{\pi z}{k} \right)}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div((np.sin(math.pi * (z_real + 1j * z_imag))) ** 5 * np.prod([(np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 4 for k in range(2, int(z_real) + 1)]), np.prod([(np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 2 for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'72c157b3180c4eb4','compiles','qwen,round0',NULL,NULL,'chat','order 5-2tau(n)+4#{k:k^2|n}: 1 at p^odd, 3 at p^even, <0 at every non-prime-power (36 now -1)','2026-11-29T20:04:50','2026-11-29T20:04:50');
+INSERT INTO "formulas" VALUES(1398,'q-semiprime-sieve','Q Semiprime Sieve','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{\sin(\pi z/k)}{z-k}\right)^3}{\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{nk}\right)^2}','Product(sin(pi*z/k)**3/(z - k)**3, (k, 2, floor(x)))/Product(sin(pi*z/(k*n))**2, (k, 2, floor(x)), (n, 2, floor(x)))','def q_semiprime_sieve_vec(Z, X, Y):
+    return _div(_prod(lambda k: _div(_pow(np.sin(_div(np.pi * Z, k)), 3), _pow(Z - k, 3)), 2, np.floor(X)), _prod(lambda k: _prod(lambda n: _pow(np.sin(_div(np.pi * Z, k * n)), 2), 2, np.floor(X)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_semiprime_sieve(self, z, Normalize_type):
+        """
+        Q Semiprime Sieve
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{\sin^{3}{\left(\frac{\pi z}{k} \right)}}{\left(z - k\right)^{3}}}{\prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \sin^{2}{\left(\frac{\pi z}{k n} \right)}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([_div((np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 3, ((z_real + 1j * z_imag) - k) ** 3) for k in range(2, int(z_real) + 1)]), np.prod([np.prod([(np.sin(_div(math.pi * (z_real + 1j * z_imag), k * n))) ** 2 for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'b7ad5613ec3cf06d','compiles','qwen,round0',NULL,NULL,'chat','order 3(tau(n)-2)-2#{(a,b):a,b>=2,ab|n}: 2 at pq, 1 at p^2, 0 at primes and p^3, <0 for Omega>=3 otherwise','2026-11-29T20:04:53','2026-11-29T20:04:53');
+INSERT INTO "formulas" VALUES(1399,'q-prime-power-sieve-iii','Q Prime-Power Sieve III','product','qwen','\frac{\sin(\pi z)^3\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k^2}{\pi z}\sin\left(\frac{\pi z}{k^2}\right)\right)^4}{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k}{\pi z}\sin\left(\frac{\pi z}{k}\right)\right)^2}','sin(pi*z)**3*Product(k**8*sin(pi*z/k**2)**4/(pi**4*z**4), (k, 2, floor(x)))/Product(k**2*sin(pi*z/k)**2/(pi**2*z**2), (k, 2, floor(x)))','def q_prime_power_sieve_iii_vec(Z, X, Y):
+    return _div(_pow(np.sin(np.pi * Z), 3) * _prod(lambda k: _div(k ** 8 * _pow(np.sin(_div(np.pi * Z, k ** 2)), 4), _pow(np.pi, 4) * _pow(Z, 4)), 2, np.floor(X)), _prod(lambda k: _div(k ** 2 * _pow(np.sin(_div(np.pi * Z, k)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_power_sieve_iii(self, z, Normalize_type):
+        """
+        Q Prime-Power Sieve III
+        f(z) = \frac{\sin^{3}{\left(\pi z \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{8} \sin^{4}{\left(\frac{\pi z}{k^{2}} \right)}}{\pi^{4} z^{4}}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin^{2}{\left(\frac{\pi z}{k} \right)}}{\pi^{2} z^{2}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div((np.sin(math.pi * (z_real + 1j * z_imag))) ** 3 * np.prod([_div(k ** 8 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 4, math.pi ** 4 * (z_real + 1j * z_imag) ** 4) for k in range(2, int(z_real) + 1)]), np.prod([_div(k ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'024c0a730ff8a0e3','compiles','qwen,round0',NULL,NULL,'chat','sinc-normalized; order 3-2(tau(n)-1)+4#{k>=2:k^2|n}: 1 at p^odd, 3 at p^even, <=-1 at every non-prime-power','2026-11-29T20:05:17','2026-11-29T20:05:17');
+INSERT INTO "formulas" VALUES(1400,'q-semiprime-sieve-sinc','Q Semiprime Sieve (sinc)','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{\sin(\pi z/k)}{z-k}\right)^3}{\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{nk}{\pi z}\sin\left(\frac{\pi z}{nk}\right)\right)^2}','Product(sin(pi*z/k)**3/(z - k)**3, (k, 2, floor(x)))/Product(k**2*n**2*sin(pi*z/(k*n))**2/(pi**2*z**2), (k, 2, floor(x)), (n, 2, floor(x)))','def q_semiprime_sieve_sinc_vec(Z, X, Y):
+    return _div(_prod(lambda k: _div(_pow(np.sin(_div(np.pi * Z, k)), 3), _pow(Z - k, 3)), 2, np.floor(X)), _prod(lambda k: _prod(lambda n: _div(k ** 2 * n ** 2 * _pow(np.sin(_div(np.pi * Z, k * n)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_semiprime_sieve_sinc(self, z, Normalize_type):
+        """
+        Q Semiprime Sieve (sinc)
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{\sin^{3}{\left(\frac{\pi z}{k} \right)}}{\left(z - k\right)^{3}}}{\prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \frac{k^{2} n^{2} \sin^{2}{\left(\frac{\pi z}{k n} \right)}}{\pi^{2} z^{2}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([_div((np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 3, ((z_real + 1j * z_imag) - k) ** 3) for k in range(2, int(z_real) + 1)]), np.prod([np.prod([_div(k ** 2 * n ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k * n))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'f487968a2e642733','compiles','qwen,round0',NULL,NULL,'chat','sinc-normalized denominator; order 3(tau-2)-2#{(a,b):ab|n}: 2 at pq, 1 at p^2, <=0 elsewhere','2026-11-29T20:05:20','2026-11-29T20:05:20');
+INSERT INTO "formulas" VALUES(1401,'q-semiprime-sieve-full-sinc','Q Semiprime Sieve (full sinc)','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k}{\pi z}\sin\left(\frac{\pi z}{k}\right)\right)^3}{\sin(\pi z)^3\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{nk}{\pi z}\sin\left(\frac{\pi z}{nk}\right)\right)^2}','Product(k**3*sin(pi*z/k)**3/(pi**3*z**3), (k, 2, floor(x)))/(sin(pi*z)**3*Product(k**2*n**2*sin(pi*z/(k*n))**2/(pi**2*z**2), (k, 2, floor(x)), (n, 2, floor(x))))','def q_semiprime_sieve_full_sinc_vec(Z, X, Y):
+    return _div(_prod(lambda k: _div(k ** 3 * _pow(np.sin(_div(np.pi * Z, k)), 3), _pow(np.pi, 3) * _pow(Z, 3)), 2, np.floor(X)), _prod(lambda k: _prod(lambda n: _div(k ** 2 * n ** 2 * _pow(np.sin(_div(np.pi * Z, k * n)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)), 2, np.floor(X)) * _pow(np.sin(np.pi * Z), 3))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_semiprime_sieve_full_sinc(self, z, Normalize_type):
+        """
+        Q Semiprime Sieve (full sinc)
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{3} \sin^{3}{\left(\frac{\pi z}{k} \right)}}{\pi^{3} z^{3}}}{\sin^{3}{\left(\pi z \right)} \prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \frac{k^{2} n^{2} \sin^{2}{\left(\frac{\pi z}{k n} \right)}}{\pi^{2} z^{2}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([_div(k ** 3 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 3, math.pi ** 3 * (z_real + 1j * z_imag) ** 3) for k in range(2, int(z_real) + 1)]), np.prod([np.prod([_div(k ** 2 * n ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k * n))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]) * (np.sin(math.pi * (z_real + 1j * z_imag))) ** 3)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'4acec480dcb84a09','compiles','qwen,round0',NULL,NULL,'chat','order 3(tau-2)-2#{(a,b):a,b>=2,ab|n}: 2 at pq, 1 at p^2, 0 at p and p^3, <0 at other Omega>=3','2026-11-29T20:05:36','2026-11-29T20:05:36');
+INSERT INTO "formulas" VALUES(1402,'q-primesquaresieve-2','Q PrimeSquareSieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k^2)}{\pi z/k^2}\right|^{-m} \cdot \left|\sum_{k=2}^{\lfloor x\rfloor}\beta \sec\left(\frac{\pi z}{k^{2}}\right)\right|','Abs(Sum(beta*sec(pi*z/k**2), (k, 2, floor(x))))/Abs(Product(k**2*sin(pi*z/k**2)/(pi*z), (k, 2, floor(x))))**m','def q_primesquaresieve_vec(Z, X, Y, *, beta=1.0, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k ** 2 * np.sin(_div(np.pi * Z, k ** 2)), np.pi * Z), 2, np.floor(X))), -m) * np.abs(_sum(lambda k: beta * (1 / np.cos(_div(np.pi * Z, k ** 2))), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_primesquaresieve(self, z, Normalize_type):
+        """
+        Q PrimeSquareSieve
+        f(z) = \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin{\left(\frac{\pi z}{k^{2}} \right)}}{\pi z}}\right|^{- m}\right) \left|{\sum_{k=2}^{\left\lfloor{x}\right\rfloor} \beta \sec{\left(\frac{\pi z}{k^{2}} \right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.beta = 1.0
+            self.m = 1.0
+        else:
+            self.beta = 1.0
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k ** 2 * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * abs(np.sum([self.beta * (1 / np.cos(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["beta", "m"]','{"N": {}, "Y": {}}',NULL,'576aa74c76a9dec5','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Combines sinc-normalized prime square zeros with secant perturbations to isolate prime squares.','2026-11-29T20:07:04','2026-11-29T20:07:04');
+INSERT INTO "formulas" VALUES(1403,'q-oddprimepowersieve','Q OddPrimePowerSieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k^2)}{\pi z/k^2}\right|^{-m} \cdot \left|\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{2k}\right)\right|','Abs(Product(cos(pi*z/(2*k)), (k, 2, floor(x))))/Abs(Product(k**2*sin(pi*z/k**2)/(pi*z), (k, 2, floor(x))))**m','def q_oddprimepowersieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k ** 2 * np.sin(_div(np.pi * Z, k ** 2)), np.pi * Z), 2, np.floor(X))), -m) * np.abs(_prod(lambda k: np.cos(_div(1 * np.pi * Z, 2 * k)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_oddprimepowersieve(self, z, Normalize_type):
+        """
+        Q OddPrimePowerSieve
+        f(z) = \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin{\left(\frac{\pi z}{k^{2}} \right)}}{\pi z}}\right|^{- m}\right) \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi z}{2 k} \right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k ** 2 * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * abs(np.prod([np.cos(_div(1 * math.pi * (z_real + 1j * z_imag), 2 * k)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'f1c7721914fbeeb3','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Combines prime square zeros with cosine factors to eliminate even prime powers.','2026-11-29T20:07:06','2026-11-29T20:07:06');
+INSERT INTO "formulas" VALUES(1404,'q-oddprimepowers','Q OddPrimePowers','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{2k}\right)\left(1+\frac{1+\sqrt{1+4z}}{2}\cos\left(\frac{\pi z}{k}\right)\right)}{\Gamma(z)^2}','Product(((sqrt(4*z + 1)/2 + 1/2)*cos(pi*z/k) + 1)*cos(pi*z/(2*k)), (k, 2, floor(x)))/gamma(z)**2','def q_oddprimepowers_vec(Z, X, Y):
+    return _div(_prod(lambda k: (1 + (((1/2) + _div(1 * np.sqrt((1 + (4 * Z))), 2)) * np.cos(_div(np.pi * Z, k)))) * np.cos(_div(1 * np.pi * Z, 2 * k)), 2, np.floor(X)), _pow(_gamma(Z), 2))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_oddprimepowers(self, z, Normalize_type):
+        """
+        Q OddPrimePowers
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\left(\frac{\sqrt{4 z + 1}}{2} + \frac{1}{2}\right) \cos{\left(\frac{\pi z}{k} \right)} + 1\right) \cos{\left(\frac{\pi z}{2 k} \right)}}{\Gamma^{2}\left(z\right)}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([(1 + (((1/2) + _div(1 * np.sqrt((1 + (4 * (z_real + 1j * z_imag)))), 2)) * np.cos(_div(math.pi * (z_real + 1j * z_imag), k)))) * np.cos(_div(1 * math.pi * (z_real + 1j * z_imag), 2 * k)) for k in range(2, int(z_real) + 1)]), (scipy.special.gamma(z_real + 1j * z_imag)) ** 2)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'b4bf3d9fcb22ce0e','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Combines cosine factors to zero at odd integers, with sinc-normalized products for prime powers.','2026-11-29T20:07:07','2026-11-29T20:07:07');
+INSERT INTO "formulas" VALUES(1405,'q-nonprimepowers','Q NonPrimePowers','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(1+\frac{1+\sqrt{1+4z}}{2}\cos\left(\frac{\pi z}{k}\right)\right)}{\Gamma(z)^2\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{2k}\right)}','Product((sqrt(4*z + 1)/2 + 1/2)*cos(pi*z/k) + 1, (k, 2, floor(x)))/(gamma(z)**2*Product(cos(pi*z/(2*k)), (k, 2, floor(x))))','def q_nonprimepowers_vec(Z, X, Y):
+    return _div(_prod(lambda k: 1 + (((1/2) + _div(1 * np.sqrt((1 + (4 * Z))), 2)) * np.cos(_div(np.pi * Z, k))), 2, np.floor(X)), _prod(lambda k: np.cos(_div(1 * np.pi * Z, 2 * k)), 2, np.floor(X)) * _pow(_gamma(Z), 2))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_nonprimepowers(self, z, Normalize_type):
+        """
+        Q NonPrimePowers
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(\left(\frac{\sqrt{4 z + 1}}{2} + \frac{1}{2}\right) \cos{\left(\frac{\pi z}{k} \right)} + 1\right)}{\Gamma^{2}\left(z\right) \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi z}{2 k} \right)}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([1 + (((1/2) + _div(1 * np.sqrt((1 + (4 * (z_real + 1j * z_imag)))), 2)) * np.cos(_div(math.pi * (z_real + 1j * z_imag), k))) for k in range(2, int(z_real) + 1)]), np.prod([np.cos(_div(1 * math.pi * (z_real + 1j * z_imag), 2 * k)) for k in range(2, int(z_real) + 1)]) * (scipy.special.gamma(z_real + 1j * z_imag)) ** 2)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'ce1ffd56867d26d1','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Inverts cosine factors to exclude even integers, focusing on non-prime-power zeros.','2026-11-29T20:07:08','2026-11-29T20:07:08');
+INSERT INTO "formulas" VALUES(1406,'q-primesquaresieve-3','Q PrimeSquareSieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k^2)}{\pi z/k^2}\right|^{-4} \cdot \left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{\pi z/k}\right|^{2}','Abs(Product(k*sin(pi*z/k)/(pi*z), (k, 2, floor(x))))**2/Abs(Product(k**2*sin(pi*z/k**2)/(pi*z), (k, 2, floor(x))))**4','def q_primesquaresieve_vec(Z, X, Y):
+    return _div(_pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), np.pi * Z), 2, np.floor(X))), 2), _pow(np.abs(_prod(lambda k: _div(k ** 2 * np.sin(_div(np.pi * Z, k ** 2)), np.pi * Z), 2, np.floor(X))), 4))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_primesquaresieve(self, z, Normalize_type):
+        """
+        Q PrimeSquareSieve
+        f(z) = \frac{\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{\pi z}}\right|^{2}}{\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin{\left(\frac{\pi z}{k^{2}} \right)}}{\pi z}}\right|^{4}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div((abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** 2, (abs(np.prod([_div(k ** 2 * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** 4)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'3fa32887651f823a','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Uses sinc-normalized sine products to isolate prime squares.','2026-11-29T20:07:09','2026-11-29T20:07:09');
+INSERT INTO "formulas" VALUES(1407,'q-oddprimepowersieve-2','Q OddPrimePowerSieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\cos(\pi z/2^k)}{\pi z/2^k}\right|^{-1} \cdot \left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k^2)}{\pi z/k^2}\right|^{-4}','1/(Abs(Product(2**k*cos(pi*z/2**k)/(pi*z), (k, 2, floor(x))))*Abs(Product(k**2*sin(pi*z/k**2)/(pi*z), (k, 2, floor(x))))**4)','def q_oddprimepowersieve_vec(Z, X, Y):
+    return _div(1, np.abs(_prod(lambda k: _div(_pow(2, k) * np.cos(np.pi * Z * _pow(2, -k)), np.pi * Z), 2, np.floor(X))) * _pow(np.abs(_prod(lambda k: _div(k ** 2 * np.sin(_div(np.pi * Z, k ** 2)), np.pi * Z), 2, np.floor(X))), 4))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_oddprimepowersieve(self, z, Normalize_type):
+        """
+        Q OddPrimePowerSieve
+        f(z) = \frac{1}{\left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{2^{k} \cos{\left(2^{- k} \pi z \right)}}{\pi z}}\right|\right) \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin{\left(\frac{\pi z}{k^{2}} \right)}}{\pi z}}\right|^{4}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(1, abs(np.prod([_div(2 ** (k) * np.cos(math.pi * (z_real + 1j * z_imag) * 2 ** (-k)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)])) * (abs(np.prod([_div(k ** 2 * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** 4)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'987c2e8152d64733','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Combines cosine and sinc products to exclude even numbers and isolate odd prime powers.','2026-11-29T20:07:10','2026-11-29T20:07:10');
+INSERT INTO "formulas" VALUES(1408,'q-oddprimepowers-2','Q OddPrimePowers','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{k^{\beta}}\right)\right| \cdot \left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\beta x}{k}\pi z\prod_{n=2}^{\lfloor x\rfloor}\left(1-\frac{z^{2}}{n^{2}k^{2}}\right)\right|^{-m}','Abs(Product(cos(pi*z/k**beta), (k, 2, floor(x))))/Abs(Product(pi*beta*x*z*Product(1 - z**2/(k**2*n**2), (n, 2, floor(x)))/k, (k, 2, floor(x))))**m','def q_oddprimepowers_vec(Z, X, Y, *, beta=1.0, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(np.pi * beta * Z * X * _prod(lambda n: 1 - _div(_pow(Z, 2), k ** 2 * n ** 2), 2, np.floor(X)), k), 2, np.floor(X))), -m) * np.abs(_prod(lambda k: np.cos(np.pi * Z * _pow(k, -beta)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_oddprimepowers(self, z, Normalize_type):
+        """
+        Q OddPrimePowers
+        f(z) = \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{\pi \beta x z \prod_{n=2}^{\left\lfloor{x}\right\rfloor} \left(1 - \frac{z^{2}}{k^{2} n^{2}}\right)}{k}}\right|^{- m}\right) \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\pi k^{- \beta} z \right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.beta = 1.0
+            self.m = 1.0
+        else:
+            self.beta = 1.0
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(math.pi * self.beta * (z_real + 1j * z_imag) * z_real * np.prod([1 - _div((z_real + 1j * z_imag) ** 2, k ** 2 * n ** 2) for n in range(2, int(z_real) + 1)]), k) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * abs(np.prod([np.cos(math.pi * (z_real + 1j * z_imag) * k ** (-self.beta)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["beta", "m"]','{"N": {}, "Y": {}}',NULL,'dc7d96c13ece5149','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Filter even zeros using cosine factors with exponent $\beta = 1/2','2026-11-29T20:07:12','2026-11-29T20:07:12');
+INSERT INTO "formulas" VALUES(1409,'q-nonprimepowers-2','Q NonPrimePowers','product','qwen','\frac{\left|\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{k^{\beta}}\right)\right|}{\left|\prod_{n=2}^{\lfloor x\rfloor}\frac{\beta x}{n}\pi z\prod_{k=2}^{\lfloor x\rfloor}\left(1-\frac{z^{2}}{n^{2}k^{2}}\right)\right|^{-m}} \cdot \prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{\pi z/k}','Abs(Product(pi*beta*x*z*Product(1 - z**2/(k**2*n**2), (k, 2, floor(x)))/n, (n, 2, floor(x))))**m*Abs(Product(cos(pi*z/k**beta), (k, 2, floor(x))))*Product(k*sin(pi*z/k)/(pi*z), (k, 2, floor(x)))','def q_nonprimepowers_vec(Z, X, Y, *, beta=1.0, m=1.0):
+    return _pow(np.abs(_prod(lambda n: _div(np.pi * beta * Z * X * _prod(lambda k: 1 - _div(_pow(Z, 2), k ** 2 * n ** 2), 2, np.floor(X)), n), 2, np.floor(X))), m) * np.abs(_prod(lambda k: np.cos(np.pi * Z * _pow(k, -beta)), 2, np.floor(X))) * _prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), np.pi * Z), 2, np.floor(X))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_nonprimepowers(self, z, Normalize_type):
+        """
+        Q NonPrimePowers
+        f(z) = \left(\left|{\prod_{n=2}^{\left\lfloor{x}\right\rfloor} \frac{\pi \beta x z \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \left(1 - \frac{z^{2}}{k^{2} n^{2}}\right)}{n}}\right|^{m}\right) \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\pi k^{- \beta} z \right)}}\right|\right) \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{\pi z}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.beta = 1.0
+            self.m = 1.0
+        else:
+            self.beta = 1.0
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(math.pi * self.beta * (z_real + 1j * z_imag) * z_real * np.prod([1 - _div((z_real + 1j * z_imag) ** 2, k ** 2 * n ** 2) for k in range(2, int(z_real) + 1)]), n) for n in range(2, int(z_real) + 1)]))) ** (self.m) * abs(np.prod([np.cos(math.pi * (z_real + 1j * z_imag) * k ** (-self.beta)) for k in range(2, int(z_real) + 1)])) * np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)])
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["beta", "m"]','{"N": {}, "Y": {}}',NULL,'ec6d9788c86c14d6','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Invert zero set using sinc-normalized cosine factors','2026-11-29T20:07:13','2026-11-29T20:07:13');
+INSERT INTO "formulas" VALUES(1410,'q-odd-prime-power-sieve','Q Odd Prime-Power Sieve','product','qwen','\frac{\sin(\pi z)^3\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k^2}{\pi z}\sin\left(\frac{\pi z}{k^2}\right)\right)^4}{\sin\left(\frac{\pi z}{2}\right)^3\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k}{\pi z}\sin\left(\frac{\pi z}{k}\right)\right)^2}','sin(pi*z)**3*Product(k**8*sin(pi*z/k**2)**4/(pi**4*z**4), (k, 2, floor(x)))/(sin(pi*z/2)**3*Product(k**2*sin(pi*z/k)**2/(pi**2*z**2), (k, 2, floor(x))))','def q_odd_prime_power_sieve_vec(Z, X, Y):
+    return _div(_pow(np.sin(np.pi * Z), 3) * _prod(lambda k: _div(k ** 8 * _pow(np.sin(_div(np.pi * Z, k ** 2)), 4), _pow(np.pi, 4) * _pow(Z, 4)), 2, np.floor(X)), _prod(lambda k: _div(k ** 2 * _pow(np.sin(_div(np.pi * Z, k)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)) * _pow(np.sin(_div(1 * np.pi * Z, 2)), 3))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_odd_prime_power_sieve(self, z, Normalize_type):
+        """
+        Q Odd Prime-Power Sieve
+        f(z) = \frac{\sin^{3}{\left(\pi z \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{8} \sin^{4}{\left(\frac{\pi z}{k^{2}} \right)}}{\pi^{4} z^{4}}}{\sin^{3}{\left(\frac{\pi z}{2} \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin^{2}{\left(\frac{\pi z}{k} \right)}}{\pi^{2} z^{2}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div((np.sin(math.pi * (z_real + 1j * z_imag))) ** 3 * np.prod([_div(k ** 8 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 4, math.pi ** 4 * (z_real + 1j * z_imag) ** 4) for k in range(2, int(z_real) + 1)]), np.prod([_div(k ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for k in range(2, int(z_real) + 1)]) * (np.sin(_div(1 * math.pi * (z_real + 1j * z_imag), 2))) ** 3)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'e875e4ad698463a2','compiles','qwen,round0',NULL,NULL,'chat','1399 / sin(pi z/2)^3: order drops by 3 at even n, so zeros exactly at odd prime powers (expect 16/17 primes + 9,25,27,49)','2026-11-29T20:07:48','2026-11-29T20:07:48');
+INSERT INTO "formulas" VALUES(1411,'q-non-prime-power-sieve','Q Non-Prime-Power Sieve','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k}{\pi z}\sin\left(\frac{\pi z}{k}\right)\right)^2}{\sin(\pi z)^3\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k^2}{\pi z}\sin\left(\frac{\pi z}{k^2}\right)\right)^4}','Product(k**2*sin(pi*z/k)**2/(pi**2*z**2), (k, 2, floor(x)))/(sin(pi*z)**3*Product(k**8*sin(pi*z/k**2)**4/(pi**4*z**4), (k, 2, floor(x))))','def q_non_prime_power_sieve_vec(Z, X, Y):
+    return _div(_prod(lambda k: _div(k ** 2 * _pow(np.sin(_div(np.pi * Z, k)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)), _prod(lambda k: _div(k ** 8 * _pow(np.sin(_div(np.pi * Z, k ** 2)), 4), _pow(np.pi, 4) * _pow(Z, 4)), 2, np.floor(X)) * _pow(np.sin(np.pi * Z), 3))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_non_prime_power_sieve(self, z, Normalize_type):
+        """
+        Q Non-Prime-Power Sieve
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{2} \sin^{2}{\left(\frac{\pi z}{k} \right)}}{\pi^{2} z^{2}}}{\sin^{3}{\left(\pi z \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{8} \sin^{4}{\left(\frac{\pi z}{k^{2}} \right)}}{\pi^{4} z^{4}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([_div(k ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for k in range(2, int(z_real) + 1)]), np.prod([_div(k ** 8 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 4, math.pi ** 4 * (z_real + 1j * z_imag) ** 4) for k in range(2, int(z_real) + 1)]) * (np.sin(math.pi * (z_real + 1j * z_imag))) ** 3)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'b8d121e9dc78d16e','compiles','qwen,round0',NULL,NULL,'chat','1/1399: zeros exactly at non-prime-powers (expect 34/42 composites, missing 4,8,9,16,25,27,32,49, no extras)','2026-11-29T20:07:51','2026-11-29T20:07:51');
+INSERT INTO "formulas" VALUES(1412,'q-prime-square-sieve','Q Prime-Square Sieve','product','qwen','\frac{\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k}{\pi z}\sin\left(\frac{\pi z}{k}\right)\right)^3\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{k^2}{\pi z}\sin\left(\frac{\pi z}{k^2}\right)\right)^2}{\sin(\pi z)^5\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(\frac{nk}{\pi z}\sin\left(\frac{\pi z}{nk}\right)\right)^2}','Product(k**3*sin(pi*z/k)**3*Product(k**4*sin(pi*z/k**2)**2/(pi**2*z**2), (k, 2, floor(x)))/(pi**3*z**3), (k, 2, floor(x)))/(sin(pi*z)**5*Product(k**2*n**2*sin(pi*z/(k*n))**2/(pi**2*z**2), (k, 2, floor(x)), (n, 2, floor(x))))','def q_prime_square_sieve_vec(Z, X, Y):
+    return _div(_prod(lambda k: _div(k ** 3 * _pow(np.sin(_div(np.pi * Z, k)), 3) * _prod(lambda k: _div(k ** 4 * _pow(np.sin(_div(np.pi * Z, k ** 2)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)), _pow(np.pi, 3) * _pow(Z, 3)), 2, np.floor(X)), _prod(lambda k: _prod(lambda n: _div(k ** 2 * n ** 2 * _pow(np.sin(_div(np.pi * Z, k * n)), 2), _pow(np.pi, 2) * _pow(Z, 2)), 2, np.floor(X)), 2, np.floor(X)) * _pow(np.sin(np.pi * Z), 5))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_square_sieve(self, z, Normalize_type):
+        """
+        Q Prime-Square Sieve
+        f(z) = \frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{3} \sin^{3}{\left(\frac{\pi z}{k} \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k^{4} \sin^{2}{\left(\frac{\pi z}{k^{2}} \right)}}{\pi^{2} z^{2}}}{\pi^{3} z^{3}}}{\sin^{5}{\left(\pi z \right)} \prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \frac{k^{2} n^{2} \sin^{2}{\left(\frac{\pi z}{k n} \right)}}{\pi^{2} z^{2}}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([_div(k ** 3 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k))) ** 3 * np.prod([_div(k ** 4 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for k in range(2, int(z_real) + 1)]), math.pi ** 3 * (z_real + 1j * z_imag) ** 3) for k in range(2, int(z_real) + 1)]), np.prod([np.prod([_div(k ** 2 * n ** 2 * (np.sin(_div(math.pi * (z_real + 1j * z_imag), k * n))) ** 2, math.pi ** 2 * (z_real + 1j * z_imag) ** 2) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]) * (np.sin(math.pi * (z_real + 1j * z_imag))) ** 5)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'23fa8c14f94e62cf','compiles','qwen,round0',NULL,NULL,'chat','1401 * sinc(k^2)^2 / sin^2: order 3(tau-2)-2D2+2s-2 = 1 at p^2, 0 at pq and p^3, <0 elsewhere; zeros exactly at 4,9,25,49','2026-11-29T20:08:06','2026-11-29T20:08:06');
+INSERT INTO "formulas" VALUES(1413,'q-semiprime-sieve-2','Q Semiprime Sieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{k}{\pi z}\sin\left(\frac{\pi z}{k(k+1)}\right)\right|^{-m}','Abs(Product(k*sin(pi*z/(k*(k + 1)))/(pi*z), (k, 2, floor(x))))**(-m)','def q_semiprime_sieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k * (1 + k))), np.pi * Z), 2, np.floor(X))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_semiprime_sieve(self, z, Normalize_type):
+        """
+        Q Semiprime Sieve
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k \left(k + 1\right)} \right)}}{\pi z}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k * (1 + k))), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'4c4da41d17375132','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros when sin(pi z/k(k+1)) vanishes, targeting semiprimes.','2026-11-29T20:09:15','2026-11-29T20:09:15');
+INSERT INTO "formulas" VALUES(1414,'q-prime-square-sieve-2','Q Prime Square Sieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{k}{\pi z}\sin\left(\frac{\pi z}{k^2}\right)\right|^{-m}','Abs(Product(k*sin(pi*z/k**2)/(pi*z), (k, 2, floor(x))))**(-m)','def q_prime_square_sieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k ** 2)), np.pi * Z), 2, np.floor(X))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_square_sieve(self, z, Normalize_type):
+        """
+        Q Prime Square Sieve
+        f(z) = \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k^{2}} \right)}}{\pi z}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k ** 2)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'a15bf3f5287ebd1b','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros when sin(pi z/k^2) vanishes, targeting prime squares.','2026-11-29T20:09:17','2026-11-29T20:09:17');
+INSERT INTO "formulas" VALUES(1415,'q-prime-square-sieve-3','Q Prime-Square Sieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{z/k}\right|^{-m} \cdot \left|\sin(\pi z)\right|^{-m}','1/(Abs(sin(pi*z))**m*Abs(Product(k*sin(pi*z/k)/z, (k, 2, floor(x))))**m)','def q_prime_square_sieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), Z), 2, np.floor(X))), -m) * _pow(np.abs(np.sin(np.pi * Z)), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_square_sieve(self, z, Normalize_type):
+        """
+        Q Prime-Square Sieve
+        f(z) = \left|{\sin{\left(\pi z \right)}}\right|^{- m} \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{z}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * (abs(np.sin(math.pi * (z_real + 1j * z_imag)))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'8f299c5d4bfc34a0','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros at integers where z/k is integer or z is integer, emphasizing prime squares.','2026-11-29T20:09:18','2026-11-29T20:09:18');
+INSERT INTO "formulas" VALUES(1416,'q-semiprime-sieve-3','Q Semiprime Sieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{z/k}\right|^{-m} \cdot \left|\sin(\pi z/2)\right|^{-m}','1/(Abs(sin(pi*z/2))**m*Abs(Product(k*sin(pi*z/k)/z, (k, 2, floor(x))))**m)','def q_semiprime_sieve_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), Z), 2, np.floor(X))), -m) * _pow(np.abs(np.sin(_div(1 * np.pi * Z, 2))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_semiprime_sieve(self, z, Normalize_type):
+        """
+        Q Semiprime Sieve
+        f(z) = \left|{\sin{\left(\frac{\pi z}{2} \right)}}\right|^{- m} \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{z}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * (abs(np.sin(_div(1 * math.pi * (z_real + 1j * z_imag), 2)))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'2458b0da74981071','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros at integers where z/k or z/2 is integer, emphasizing semiprimes.','2026-11-29T20:09:20','2026-11-29T20:09:20');
+INSERT INTO "formulas" VALUES(1417,'q-prime-square-sieve-4','Q Prime-Square Sieve','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{\pi z/k}\right|^{-m} \left|\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{k^{\beta}}\right)\right|','Abs(Product(cos(pi*z/k**beta), (k, 2, floor(x))))/Abs(Product(k*sin(pi*z/k)/(pi*z), (k, 2, floor(x))))**m','def q_prime_square_sieve_vec(Z, X, Y, *, beta=1.0, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), np.pi * Z), 2, np.floor(X))), -m) * np.abs(_prod(lambda k: np.cos(np.pi * Z * _pow(k, -beta)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_prime_square_sieve(self, z, Normalize_type):
+        """
+        Q Prime-Square Sieve
+        f(z) = \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{\pi z}}\right|^{- m}\right) \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\pi k^{- \beta} z \right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.beta = 1.0
+            self.m = 1.0
+        else:
+            self.beta = 1.0
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * abs(np.prod([np.cos(math.pi * (z_real + 1j * z_imag) * k ** (-self.beta)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["beta", "m"]','{"N": {}, "Y": {}}',NULL,'de3ef53d537d0e35','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros at prime squares from sinc product, modulated by cosine terms.','2026-11-29T20:09:21','2026-11-29T20:09:21');
+INSERT INTO "formulas" VALUES(1418,'q-even-semiprime-filter','Q Even Semiprime Filter','product','qwen','\left|\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{\pi z/k}\right|^{-m} \left|\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{2k}\right)\right|','Abs(Product(sin(pi*z/(2*k)), (k, 2, floor(x))))/Abs(Product(k*sin(pi*z/k)/(pi*z), (k, 2, floor(x))))**m','def q_even_semiprime_filter_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _div(k * np.sin(_div(np.pi * Z, k)), np.pi * Z), 2, np.floor(X))), -m) * np.abs(_prod(lambda k: np.sin(_div(1 * np.pi * Z, 2 * k)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_even_semiprime_filter(self, z, Normalize_type):
+        """
+        Q Even Semiprime Filter
+        f(z) = \left(\left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{k \sin{\left(\frac{\pi z}{k} \right)}}{\pi z}}\right|^{- m}\right) \left|{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin{\left(\frac{\pi z}{2 k} \right)}}\right|
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([_div(k * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), math.pi * (z_real + 1j * z_imag)) for k in range(2, int(z_real) + 1)]))) ** (-self.m) * abs(np.prod([np.sin(_div(1 * math.pi * (z_real + 1j * z_imag), 2 * k)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'c14e0a2032da3f0d','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros at even semiprimes via sinc and sine products.','2026-11-29T20:09:22','2026-11-29T20:09:22');
 CREATE TABLE hypotheses (
   id INTEGER PRIMARY KEY, statement TEXT, predictions TEXT, evidence TEXT DEFAULT '', status TEXT DEFAULT 'open',
   results TEXT, created TEXT, updated TEXT);
@@ -39142,6 +39752,36 @@ INSERT INTO "hypotheses" VALUES(888,'[r0] PrimeSquareRatio: zero_at: composites'
 INSERT INTO "hypotheses" VALUES(889,'[r0] SemiprimeSieve: zero_at: semiprimes','[{"formula": "1390", "expect": "zero_at: semiprimes", "points": "2:60", "name": "Q SemiprimeSieve"}]','','open','[{"formula": "1390", "expect": "zero_at: semiprimes", "points": "2:60", "name": "Q SemiprimeSieve", "pass": null, "detail": "unknown set  semiprimes"}]','2026-11-29T20:03:02','2026-11-29T20:03:02');
 INSERT INTO "hypotheses" VALUES(890,'[r0] Prime-Square Ratio: zero_at:primes','[{"formula": "1393", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Square Ratio"}]','','refuted','[{"formula": "1393", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Square Ratio", "pass": false, "detail": "zeros at 17/17 primes, and at 42 other integers [4, 6, 8, 9, 10, 12, 14, 15]"}]','2026-11-29T20:03:03','2026-11-29T20:03:04');
 INSERT INTO "hypotheses" VALUES(891,'[r0] Square-Free Sieve: zero_at:squarefree','[{"formula": "1394", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Square-Free Sieve"}]','','refuted','[{"formula": "1394", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Square-Free Sieve", "pass": false, "detail": "zeros at 19/36 squarefree, and at 23 other integers [4, 8, 9, 12, 16, 18, 20, 24]"}]','2026-11-29T20:03:05','2026-11-29T20:03:06');
+INSERT INTO "hypotheses" VALUES(892,'[r0] Calib sin: zero_at:primes','[{"formula": "1395", "expect": "zero_at:primes", "points": "2:60", "name": "Q Calib sin"}]','','refuted','[{"formula": "1395", "expect": "zero_at:primes", "points": "2:60", "name": "Q Calib sin", "pass": false, "detail": "zeros at 17/17 primes, and at 42 other integers [4, 6, 8, 9, 10, 12, 14, 15]"}]','2026-11-29T20:04:19','2026-11-29T20:04:19');
+INSERT INTO "hypotheses" VALUES(893,'[r0] Sin2 over k and k^2: zero_at:primes','[{"formula": "1391", "expect": "zero_at:primes", "points": "2:60", "name": "Q PrimePowerRatio"}]','','refuted','[{"formula": "1391", "expect": "zero_at:primes", "points": "2:60", "name": "Q PrimePowerRatio", "pass": false, "detail": "zeros at 9/17 primes, and at 0 other integers []"}]','2026-11-29T20:04:28','2026-11-29T20:04:28');
+INSERT INTO "hypotheses" VALUES(894,'[r0] Prime-Power Sieve: zero_at:primes','[{"formula": "1396", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve"}]','','refuted','[{"formula": "1396", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve", "pass": false, "detail": "zeros at 17/17 primes, and at 9 other integers [4, 8, 9, 16, 25, 27, 32, 36]"}]','2026-11-29T20:04:31','2026-11-29T20:04:31');
+INSERT INTO "hypotheses" VALUES(895,'[r0] Prime-Power Sieve II: zero_at:primes','[{"formula": "1397", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve II"}]','','refuted','[{"formula": "1397", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve II", "pass": false, "detail": "zeros at 17/17 primes, and at 9 other integers [4, 8, 9, 16, 25, 27, 32, 36]"}]','2026-11-29T20:04:52','2026-11-29T20:04:52');
+INSERT INTO "hypotheses" VALUES(896,'[r0] Semiprime Sieve: zero_at:composites','[{"formula": "1398", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve"}]','','refuted','[{"formula": "1398", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve", "pass": false, "detail": "zeros at 7/42 composites, and at 0 other integers []"}]','2026-11-29T20:04:55','2026-11-29T20:04:56');
+INSERT INTO "hypotheses" VALUES(897,'[r0] Prime-Power Sieve III: zero_at:primes','[{"formula": "1399", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve III"}]','','refuted','[{"formula": "1399", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Power Sieve III", "pass": false, "detail": "zeros at 17/17 primes, and at 8 other integers [4, 8, 9, 16, 25, 27, 32, 49]"}]','2026-11-29T20:05:19','2026-11-29T20:05:19');
+INSERT INTO "hypotheses" VALUES(898,'[r0] Semiprime Sieve (sinc): zero_at:composites','[{"formula": "1400", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve (sinc)"}]','','refuted','[{"formula": "1400", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve (sinc)", "pass": false, "detail": "zeros at 12/42 composites, and at 0 other integers []"}]','2026-11-29T20:05:22','2026-11-29T20:05:22');
+INSERT INTO "hypotheses" VALUES(899,'[r0] Semiprime Sieve (full sinc): zero_at:composites','[{"formula": "1401", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)"}]','','refuted','[{"formula": "1401", "expect": "zero_at:composites", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)", "pass": false, "detail": "zeros at 10/42 composites, and at 0 other integers []"}]','2026-11-29T20:05:38','2026-11-29T20:05:39');
+INSERT INTO "hypotheses" VALUES(900,'[r0] Semiprime probe: zero_at:even','[{"formula": "1401", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)"}]','','refuted','[{"formula": "1401", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)", "pass": false, "detail": "zeros at 6/30 even, and at 4 other integers [9, 15, 21, 25]"}]','2026-11-29T20:05:57','2026-11-29T20:05:58');
+INSERT INTO "hypotheses" VALUES(901,'[r0] Semiprime probe: zero_at:odd','[{"formula": "1401", "expect": "zero_at:odd", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)"}]','','refuted','[{"formula": "1401", "expect": "zero_at:odd", "points": "2:60", "name": "Q Semiprime Sieve (full sinc)", "pass": false, "detail": "zeros at 4/29 odd, and at 6 other integers [4, 6, 10, 14, 22, 26]"}]','2026-11-29T20:05:58','2026-11-29T20:05:59');
+INSERT INTO "hypotheses" VALUES(902,'[r0] PrimeSquareSieve: zero_at: prime squares','[{"formula": "1402", "expect": "zero_at: prime squares", "points": "2:60", "name": "Q PrimeSquareSieve"}]','','open','[{"formula": "1402", "expect": "zero_at: prime squares", "points": "2:60", "name": "Q PrimeSquareSieve", "pass": null, "detail": "unknown set  prime squares"}]','2026-11-29T20:07:06','2026-11-29T20:07:06');
+INSERT INTO "hypotheses" VALUES(903,'[r0] OddPrimePowerSieve: zero_at: odd prime powers','[{"formula": "1403", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowerSieve"}]','','open','[{"formula": "1403", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowerSieve", "pass": null, "detail": "unknown set  odd prime powers"}]','2026-11-29T20:07:07','2026-11-29T20:07:07');
+INSERT INTO "hypotheses" VALUES(904,'[r0] OddPrimePowers: zero_at:odd prime powers','[{"formula": "1404", "expect": "zero_at:odd prime powers", "points": "2:60", "name": "Q OddPrimePowers"}]','','open','[{"formula": "1404", "expect": "zero_at:odd prime powers", "points": "2:60", "name": "Q OddPrimePowers", "pass": null, "detail": "unknown set odd prime powers"}]','2026-11-29T20:07:08','2026-11-29T20:07:08');
+INSERT INTO "hypotheses" VALUES(905,'[r0] NonPrimePowers: zero_at:non-prime-powers','[{"formula": "1405", "expect": "zero_at:non-prime-powers", "points": "2:60", "name": "Q NonPrimePowers"}]','','open','[{"formula": "1405", "expect": "zero_at:non-prime-powers", "points": "2:60", "name": "Q NonPrimePowers", "pass": null, "detail": "unknown set non-prime-powers"}]','2026-11-29T20:07:09','2026-11-29T20:07:09');
+INSERT INTO "hypotheses" VALUES(906,'[r0] PrimeSquareSieve: zero_at: prime squares','[{"formula": "1406", "expect": "zero_at: prime squares", "points": "2:60", "name": "Q PrimeSquareSieve"}]','','open','[{"formula": "1406", "expect": "zero_at: prime squares", "points": "2:60", "name": "Q PrimeSquareSieve", "pass": null, "detail": "unknown set  prime squares"}]','2026-11-29T20:07:10','2026-11-29T20:07:10');
+INSERT INTO "hypotheses" VALUES(907,'[r0] OddPrimePowerSieve: zero_at: odd prime powers','[{"formula": "1407", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowerSieve"}]','','open','[{"formula": "1407", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowerSieve", "pass": null, "detail": "unknown set  odd prime powers"}]','2026-11-29T20:07:12','2026-11-29T20:07:12');
+INSERT INTO "hypotheses" VALUES(908,'[r0] OddPrimePowers: zero_at: odd prime powers','[{"formula": "1408", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowers"}]','','open','[{"formula": "1408", "expect": "zero_at: odd prime powers", "points": "2:60", "name": "Q OddPrimePowers", "pass": null, "detail": "unknown set  odd prime powers"}]','2026-11-29T20:07:13','2026-11-29T20:07:13');
+INSERT INTO "hypotheses" VALUES(909,'[r0] NonPrimePowers: zero_at: non-prime-powers','[{"formula": "1409", "expect": "zero_at: non-prime-powers", "points": "2:60", "name": "Q NonPrimePowers"}]','','open','[{"formula": "1409", "expect": "zero_at: non-prime-powers", "points": "2:60", "name": "Q NonPrimePowers", "pass": null, "detail": "unknown set  non-prime-powers"}]','2026-11-29T20:07:14','2026-11-29T20:07:14');
+INSERT INTO "hypotheses" VALUES(910,'[r0] Odd Prime-Power Sieve: zero_at:primes','[{"formula": "1410", "expect": "zero_at:primes", "points": "2:60", "name": "Q Odd Prime-Power Sieve"}]','','refuted','[{"formula": "1410", "expect": "zero_at:primes", "points": "2:60", "name": "Q Odd Prime-Power Sieve", "pass": false, "detail": "zeros at 16/17 primes, and at 4 other integers [9, 25, 27, 49]"}]','2026-11-29T20:07:50','2026-11-29T20:07:50');
+INSERT INTO "hypotheses" VALUES(911,'[r0] Non-Prime-Power Sieve: zero_at:composites','[{"formula": "1411", "expect": "zero_at:composites", "points": "2:60", "name": "Q Non-Prime-Power Sieve"}]','','refuted','[{"formula": "1411", "expect": "zero_at:composites", "points": "2:60", "name": "Q Non-Prime-Power Sieve", "pass": false, "detail": "zeros at 34/42 composites, and at 0 other integers []"}]','2026-11-29T20:07:53','2026-11-29T20:07:53');
+INSERT INTO "hypotheses" VALUES(912,'[r0] Prime-Square Sieve: zero_at:nonsquarefree','[{"formula": "1412", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve"}]','','refuted','[{"formula": "1412", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve", "pass": false, "detail": "zeros at 4/23 nonsquarefree, and at 1 other integers [22]"}]','2026-11-29T20:08:09','2026-11-29T20:08:10');
+INSERT INTO "hypotheses" VALUES(913,'[r0] Prime-Square probe: zero_at:primes','[{"formula": "1412", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Square Sieve"}]','','refuted','[{"formula": "1412", "expect": "zero_at:primes", "points": "2:60", "name": "Q Prime-Square Sieve", "pass": false, "detail": "zeros at 0/17 primes, and at 5 other integers [4, 8, 9, 12, 22]"}]','2026-11-29T20:08:20','2026-11-29T20:08:21');
+INSERT INTO "hypotheses" VALUES(914,'[r0] Semiprime Sieve: zero_at:even','[{"formula": "1413", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve"}]','','refuted','[{"formula": "1413", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve", "pass": false, "detail": "zeros at 0/30 even, and at 0 other integers []"}]','2026-11-29T20:09:17','2026-11-29T20:09:17');
+INSERT INTO "hypotheses" VALUES(915,'[r0] Prime Square Sieve: zero_at:nonsquarefree','[{"formula": "1414", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime Square Sieve"}]','','refuted','[{"formula": "1414", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime Square Sieve", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T20:09:18','2026-11-29T20:09:18');
+INSERT INTO "hypotheses" VALUES(916,'[r0] Prime-Square Sieve: zero_at:nonsquarefree','[{"formula": "1415", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve"}]','','refuted','[{"formula": "1415", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T20:09:20','2026-11-29T20:09:20');
+INSERT INTO "hypotheses" VALUES(917,'[r0] Semiprime Sieve: zero_at:even','[{"formula": "1416", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve"}]','','refuted','[{"formula": "1416", "expect": "zero_at:even", "points": "2:60", "name": "Q Semiprime Sieve", "pass": false, "detail": "zeros at 0/30 even, and at 0 other integers []"}]','2026-11-29T20:09:21','2026-11-29T20:09:21');
+INSERT INTO "hypotheses" VALUES(918,'[r0] Prime-Square Sieve: zero_at:nonsquarefree','[{"formula": "1414", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime Square Sieve"}]','','refuted','[{"formula": "1414", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime Square Sieve", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T20:09:21','2026-11-29T20:09:21');
+INSERT INTO "hypotheses" VALUES(919,'[r0] Semiprime Sieve: zero_at:squarefree','[{"formula": "1413", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Semiprime Sieve"}]','','refuted','[{"formula": "1413", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Semiprime Sieve", "pass": false, "detail": "zeros at 0/36 squarefree, and at 0 other integers []"}]','2026-11-29T20:09:21','2026-11-29T20:09:21');
+INSERT INTO "hypotheses" VALUES(920,'[r0] Prime-Square Sieve: zero_at:nonsquarefree','[{"formula": "1417", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve"}]','','refuted','[{"formula": "1417", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T20:09:22','2026-11-29T20:09:22');
+INSERT INTO "hypotheses" VALUES(921,'[r0] Even Semiprime Filter: zero_at:even','[{"formula": "1418", "expect": "zero_at:even", "points": "2:60", "name": "Q Even Semiprime Filter"}]','','refuted','[{"formula": "1418", "expect": "zero_at:even", "points": "2:60", "name": "Q Even Semiprime Filter", "pass": false, "detail": "zeros at 0/30 even, and at 0 other integers []"}]','2026-11-29T20:09:23','2026-11-29T20:09:23');
 CREATE TABLE oeis_links (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), sequence_id INTEGER REFERENCES sequences(id),
   anum TEXT, relation TEXT, note TEXT, created TEXT);
@@ -40463,6 +41103,30 @@ INSERT INTO "scores" VALUES(1295,1391,0.6999,'{"mathematical_interest": 0.82, "n
 INSERT INTO "scores" VALUES(1296,1392,0.7154,'{"mathematical_interest": 0.84, "novelty": 0.213, "complexity": 0.99, "convergence": 0.857, "pattern_similarity": 0.571, "feasibility": 1.0}','{"term_settling": 0.9998186774871674, "real_axis_dips": 22, "log10_range": 308.59}',346,'2026-11-29T20:03:02');
 INSERT INTO "scores" VALUES(1297,1393,0.7309,'{"mathematical_interest": 0.96, "novelty": 0.242, "complexity": 0.613, "convergence": 1.0, "pattern_similarity": 0.671, "feasibility": 1.0}','{"term_settling": 0.9997381132921277, "real_axis_dips": 28, "log10_range": 35.16}',395,'2026-11-29T20:03:03');
 INSERT INTO "scores" VALUES(1298,1394,0.7118,'{"mathematical_interest": 0.86, "novelty": 0.269, "complexity": 0.527, "convergence": 1.0, "pattern_similarity": 0.76, "feasibility": 1.0}','{"term_settling": 0.9997381132921277, "real_axis_dips": 23, "log10_range": 20.71}',379,'2026-11-29T20:03:05');
+INSERT INTO "scores" VALUES(1299,1395,0.6977,'{"mathematical_interest": 0.723, "novelty": 0.407, "complexity": 0.237, "convergence": 1.0, "pattern_similarity": 0.999, "feasibility": 1.0}','{"term_settling": null, "real_axis_dips": 28, "log10_range": 2.45}',91,'2026-11-29T20:04:19');
+INSERT INTO "scores" VALUES(1300,1396,0.7568,'{"mathematical_interest": 0.92, "novelty": 0.213, "complexity": 0.99, "convergence": 1.0, "pattern_similarity": 0.571, "feasibility": 1.0}','{"term_settling": 0.9998186774871678, "real_axis_dips": 26, "log10_range": 23.44}',348,'2026-11-29T20:04:31');
+INSERT INTO "scores" VALUES(1301,1397,0.7602,'{"mathematical_interest": 0.92, "novelty": 0.224, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.609, "feasibility": 1.0}','{"term_settling": 0.9996373970663648, "real_axis_dips": 26, "log10_range": 46.67}',348,'2026-11-29T20:04:52');
+INSERT INTO "scores" VALUES(1302,1398,0.6833,'{"mathematical_interest": 0.8, "novelty": 0.216, "complexity": 0.961, "convergence": 0.725, "pattern_similarity": 0.582, "feasibility": 1.0}','{"term_settling": 0.9996373970663648, "real_axis_dips": 20, "log10_range": 215.05}',372,'2026-11-29T20:04:55');
+INSERT INTO "scores" VALUES(1303,1399,0.6653,'{"mathematical_interest": 0.76, "novelty": 0.329, "complexity": 0.141, "convergence": 1.0, "pattern_similarity": 0.923, "feasibility": 1.0}','{"term_settling": 0.9996892748861675, "real_axis_dips": 18, "log10_range": 69.29}',26,'2026-11-29T20:05:19');
+INSERT INTO "scores" VALUES(1304,1400,0.6356,'{"mathematical_interest": 0.82, "novelty": 0.209, "complexity": 0.368, "convergence": 1.0, "pattern_similarity": 0.558, "feasibility": 1.0}','{"term_settling": 0.9996892748861675, "real_axis_dips": 21, "log10_range": 127.22}',346,'2026-11-29T20:05:22');
+INSERT INTO "scores" VALUES(1305,1401,0.7107,'{"mathematical_interest": 0.96, "novelty": 0.346, "complexity": 0.056, "convergence": 1.0, "pattern_similarity": 0.954, "feasibility": 1.0}','{"term_settling": 0.9996892748861675, "real_axis_dips": 28, "log10_range": 148.7}',37,'2026-11-29T20:05:38');
+INSERT INTO "scores" VALUES(1306,1402,0.6703,'{"mathematical_interest": 0.96, "novelty": 0.155, "complexity": 0.613, "convergence": 1.0, "pattern_similarity": 0.383, "feasibility": 1.0}','{"term_settling": 0.9999997083052141, "real_axis_dips": 28, "log10_range": 10.44}',356,'2026-11-29T20:07:06');
+INSERT INTO "scores" VALUES(1307,1403,0.7732,'{"mathematical_interest": 0.96, "novelty": 0.267, "complexity": 0.779, "convergence": 1.0, "pattern_similarity": 0.754, "feasibility": 1.0}','{"term_settling": 0.9999997083052141, "real_axis_dips": 28, "log10_range": 14.73}',27,'2026-11-29T20:07:07');
+INSERT INTO "scores" VALUES(1308,1404,0.7759,'{"mathematical_interest": 1.0, "novelty": 0.294, "complexity": 0.613, "convergence": 0.999, "pattern_similarity": 0.835, "feasibility": 1.0}','{"term_settling": 0.9994439003861981, "real_axis_dips": 64, "log10_range": 63.67}',201,'2026-11-29T20:07:08');
+INSERT INTO "scores" VALUES(1309,1405,0.7358,'{"mathematical_interest": 1.0, "novelty": 0.253, "complexity": 0.527, "convergence": 1.0, "pattern_similarity": 0.708, "feasibility": 1.0}','{"term_settling": 0.9998815577137643, "real_axis_dips": 52, "log10_range": 44.12}',283,'2026-11-29T20:07:09');
+INSERT INTO "scores" VALUES(1310,1406,0.6931,'{"mathematical_interest": 0.94, "novelty": 0.196, "complexity": 0.613, "convergence": 1.0, "pattern_similarity": 0.514, "feasibility": 1.0}','{"term_settling": 0.9998446168768602, "real_axis_dips": 27, "log10_range": 71.29}',410,'2026-11-29T20:07:10');
+INSERT INTO "scores" VALUES(1311,1407,0.6351,'{"mathematical_interest": 0.86, "novelty": 0.194, "complexity": 0.368, "convergence": 1.0, "pattern_similarity": 0.507, "feasibility": 1.0}','{"term_settling": 0.9999999999998579, "real_axis_dips": 23, "log10_range": 75.51}',356,'2026-11-29T20:07:12');
+INSERT INTO "scores" VALUES(1312,1408,0.6586,'{"mathematical_interest": 0.96, "novelty": 0.192, "complexity": 0.368, "convergence": 1.0, "pattern_similarity": 0.5, "feasibility": 1.0}','{"term_settling": 0.9997381132921277, "real_axis_dips": 28, "log10_range": 38.11}',39,'2026-11-29T20:07:13');
+INSERT INTO "scores" VALUES(1313,1409,0.6967,'{"mathematical_interest": 1.0, "novelty": 0.301, "complexity": 0.056, "convergence": 1.0, "pattern_similarity": 0.855, "feasibility": 1.0}','{"term_settling": 0.9997381132921277, "real_axis_dips": 41, "log10_range": 38.85}',36,'2026-11-29T20:07:14');
+INSERT INTO "scores" VALUES(1314,1410,0.6256,'{"mathematical_interest": 0.76, "novelty": 0.29, "complexity": 0.027, "convergence": 1.0, "pattern_similarity": 0.824, "feasibility": 1.0}','{"term_settling": 0.9996892748861675, "real_axis_dips": 18, "log10_range": 74.93}',399,'2026-11-29T20:07:50');
+INSERT INTO "scores" VALUES(1315,1411,0.6465,'{"mathematical_interest": 0.78, "novelty": 0.288, "complexity": 0.141, "convergence": 1.0, "pattern_similarity": 0.818, "feasibility": 1.0}','{"term_settling": 0.9999988332217059, "real_axis_dips": 19, "log10_range": 69.29}',356,'2026-11-29T20:07:53');
+INSERT INTO "scores" VALUES(1316,1412,0.6446,'{"mathematical_interest": 0.74, "novelty": 0.34, "complexity": 0.0, "convergence": 1.0, "pattern_similarity": 0.944, "feasibility": 1.0}','{"term_settling": 0.9996892748861675, "real_axis_dips": 17, "log10_range": 305.88}',304,'2026-11-29T20:08:09');
+INSERT INTO "scores" VALUES(1317,1413,0.6212,'{"mathematical_interest": 0.62, "novelty": 0.129, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.309, "feasibility": 1.0}','{"term_settling": 0.999698426321744, "real_axis_dips": 11, "log10_range": 42.84}',164,'2026-11-29T20:09:17');
+INSERT INTO "scores" VALUES(1318,1414,0.6218,'{"mathematical_interest": 0.74, "novelty": 0.089, "complexity": 0.914, "convergence": 1.0, "pattern_similarity": 0.213, "feasibility": 1.0}','{"term_settling": 0.999679958457724, "real_axis_dips": 17, "log10_range": 38.4}',115,'2026-11-29T20:09:18');
+INSERT INTO "scores" VALUES(1319,1415,0.7174,'{"mathematical_interest": 0.98, "novelty": 0.132, "complexity": 0.99, "convergence": 1.0, "pattern_similarity": 0.317, "feasibility": 1.0}','{"term_settling": 0.9998446168768608, "real_axis_dips": 29, "log10_range": 33.21}',356,'2026-11-29T20:09:20');
+INSERT INTO "scores" VALUES(1320,1416,0.713,'{"mathematical_interest": 0.96, "novelty": 0.14, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.339, "feasibility": 1.0}','{"term_settling": 0.9998446168768608, "real_axis_dips": 28, "log10_range": 33.57}',356,'2026-11-29T20:09:21');
+INSERT INTO "scores" VALUES(1321,1417,0.7328,'{"mathematical_interest": 0.98, "novelty": 0.187, "complexity": 0.852, "convergence": 1.0, "pattern_similarity": 0.484, "feasibility": 1.0}','{"term_settling": 0.9998446168768602, "real_axis_dips": 29, "log10_range": 35.94}',356,'2026-11-29T20:09:22');
+INSERT INTO "scores" VALUES(1322,1418,0.7336,'{"mathematical_interest": 0.96, "novelty": 0.182, "complexity": 0.914, "convergence": 1.0, "pattern_similarity": 0.467, "feasibility": 1.0}','{"term_settling": 0.9998446168768602, "real_axis_dips": 28, "log10_range": 33.46}',115,'2026-11-29T20:09:23');
 CREATE TABLE sequences (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), label TEXT, offset INTEGER, terms TEXT,
   integer INTEGER, method TEXT, created TEXT);

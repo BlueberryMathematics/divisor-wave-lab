@@ -1,0 +1,21 @@
+{
+ "where": "tester",
+ "engine": "unsloth",
+ "mode": "loop",
+ "rounds": 40,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 240.0,
+ "theme": "prime sieves",
+ "id": "20261201-041644-7181",
+ "machine": "leos-macbook-pro",
+ "state": "requested",
+ "round": 0,
+ "proposed": 0,
+ "added": 0,
+ "supported": 0,
+ "created": "2026-12-01T04:16:44",
+ "updated": "",
+ "error": "",
+ "log": []
+}

@@ -1,0 +1,271 @@
+{
+ "id": "20261201-041626-5a42",
+ "machine": "leos-macbook-pro",
+ "created": "2026-12-01T04:16:26",
+ "kind": "oeis",
+ "origin": "oeis",
+ "ref": "",
+ "items": [
+  {
+   "anum": "A001097",
+   "name": "Twin primes.",
+   "data": "3,5,7,11,13,17,19,29,31,41,43,59,61,71,73,101,103,107,109,137,139,149,151,179,181,191,193,197,199,227,229,239,241,269,271,281,283,311,313,347,349,419,421,431,433,461,463,521,523,569,571,599,601,617,619,641,643",
+   "formula": "",
+   "keywords": "nonn,core,nice",
+   "author": "_N. J. A. Sloane_, Mar 15 1996",
+   "mine": false
+  },
+  {
+   "anum": "A001359",
+   "name": "Lesser of twin primes.",
+   "data": "3,5,11,17,29,41,59,71,101,107,137,149,179,191,197,227,239,269,281,311,347,419,431,461,521,569,599,617,641,659,809,821,827,857,881,1019,1031,1049,1061,1091,1151,1229,1277,1289,1301,1319,1427,1451,1481,1487,1607",
+   "formula": "a(n) = A077800(2n-1).\nA001359 = { n | A071538(n-1) = A071538(n)-1 }; A071538(A001359(n)) = n. - _M. F. Hasler_, Dec 10 2008\nA001359 = { prime(n) : A069830(n) = A087454(n) }. - _Juri-Stepan Gerasimov_, Aug 23 2011\na(n) = prime(A029707(n)). - _R. J. Mathar_, Feb 19 2017",
+   "keywords": "nonn,nice,easy",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A046132",
+   "name": "Larger member p+4 of cousin primes (p, p+4).",
+   "data": "7,11,17,23,41,47,71,83,101,107,113,131,167,197,227,233,281,311,317,353,383,401,443,461,467,491,503,617,647,677,743,761,773,827,857,863,881,887,911,941,971,1013,1091,1097,1217,1283,1301,1307,1427,1433",
+   "formula": "a(n) = A023200(n) + 4 = A087679(n) + 2.\na(n) = 3*A157834(n-1) + 2 = A029710(n-1) + 4 = 6*A056956(n-1) + 5 (thus a(n) mod 6 == 5), for all n>1. - _M. F. Hasler_, Jan 15 2013",
+   "keywords": "nonn",
+   "author": "_Eric W. Weisstein_",
+   "mine": false
+  },
+  {
+   "anum": "A046117",
+   "name": "Primes p such that p-6 is also prime. (Upper of a pair of sexy primes.)",
+   "data": "11,13,17,19,23,29,37,43,47,53,59,67,73,79,89,103,107,109,113,137,157,163,173,179,197,199,229,233,239,257,263,269,277,283,313,317,337,353,359,373,379,389,439,449,463,467,509,547,563,569,577,593,599,607,613",
+   "formula": "a(n) = A087695(n) + 3.\na(n) = A023201(n) + 6. - _M. F. Hasler_, Jan 02 2020",
+   "keywords": "nonn",
+   "author": "_Eric W. Weisstein_",
+   "mine": false
+  },
+  {
+   "anum": "A098420",
+   "name": "Members of prime triples (p,q,r) with p < q < r = p + 6.",
+   "data": "5,7,11,13,17,19,23,37,41,43,47,67,71,73,97,101,103,107,109,113,191,193,197,199,223,227,229,233,277,281,283,307,311,313,317,347,349,353,457,461,463,467,613,617,619,641,643,647,821,823,827,829,853,857,859,863",
+   "formula": "",
+   "keywords": "nonn",
+   "author": "_Reinhard Zumkeller_, Sep 07 2004",
+   "mine": false
+  },
+  {
+   "anum": "A007530",
+   "name": "Prime quadruples: numbers k such that k, k+2, k+6, k+8 are all prime.",
+   "data": "5,11,101,191,821,1481,1871,2081,3251,3461,5651,9431,13001,15641,15731,16061,18041,18911,19421,21011,22271,25301,31721,34841,43781,51341,55331,62981,67211,69491,72221,77261,79691,81041,82721,88811,97841,99131",
+   "formula": "a(n) = 11 + 30*A014561(n-1) for n > 1. - _M. F. Hasler_, May 04 2009",
+   "keywords": "nonn",
+   "author": "_N. J. A. Sloane_, _Robert G. Wilson v_",
+   "mine": false
+  },
+  {
+   "anum": "A007510",
+   "name": "Single (or isolated or non-twin) primes: Primes p such that neither p-2 nor p+2 is prime.",
+   "data": "2,23,37,47,53,67,79,83,89,97,113,127,131,157,163,167,173,211,223,233,251,257,263,277,293,307,317,331,337,353,359,367,373,379,383,389,397,401,409,439,443,449,457,467,479,487,491,499,503,509,541,547,557,563",
+   "formula": "A010051(a(n)-2) + A010051(a(n)+2) = 0, n > 2. - _Reinhard Zumkeller_, Sep 16 2014\na(n) = prime(A176656(n)). - _R. J. Mathar_, Feb 19 2017\na(n) ~ n log n. - _Charles R Greathouse IV_, Aug 21 2017",
+   "keywords": "nonn,easy,nice",
+   "author": "_N. J. A. Sloane_, _Robert G. Wilson v_",
+   "mine": false
+  },
+  {
+   "anum": "A005384",
+   "name": "Sophie Germain primes p: 2p+1 is also prime.",
+   "data": "2,3,5,11,23,29,41,53,83,89,113,131,173,179,191,233,239,251,281,293,359,419,431,443,491,509,593,641,653,659,683,719,743,761,809,911,953,1013,1019,1031,1049,1103,1223,1229,1289,1409,1439,1451,1481,1499,1511,1559",
+   "formula": "a(n) mod 10 <> 7. - _Reinhard Zumkeller_, Feb 12 2009\nA156660(a(n)) = 1; A156874 gives numbers of Sophie Germain primes <= n. - _Reinhard Zumkeller_, Feb 18 2009\ntau(4*a(n) + 2) = tau(4*a(n)) - 2, for n > 1. - _Arkadiusz Wesolowski_, Aug 25 2012\neulerphi(4*a(n) + 2) = eulerphi(4*a(n)) + 2, for n > 1. - _Arkadiusz Wesolowski_, Aug 26 2012\nA005097 INTERSECT A000040. - _R. J. Mathar_, Mar 23 2017\nSum_{n>=1} 1/a(n) is in the interval (1.533944198, 1.8026367) (Wagstaff, 2021). - _Amiram Eldar_, Nov 04 2021\na(n) >> n log^2 n. - _Charles R Greathouse IV_, Jul 25 2024",
+   "keywords": "nonn,nice",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A005385",
+   "name": "Safe primes p: (p-1)/2 is also prime.",
+   "data": "5,7,11,23,47,59,83,107,167,179,227,263,347,359,383,467,479,503,563,587,719,839,863,887,983,1019,1187,1283,1307,1319,1367,1439,1487,1523,1619,1823,1907,2027,2039,2063,2099,2207,2447,2459,2579,2819,2879,2903,2963",
+   "formula": "a(n) = 2 * A005384(n) + 1.",
+   "keywords": "nonn,easy,nice",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A109611",
+   "name": "Chen primes: primes p such that p + 2 is either a prime or a semiprime.",
+   "data": "2,3,5,7,11,13,17,19,23,29,31,37,41,47,53,59,67,71,83,89,101,107,109,113,127,131,137,139,149,157,167,179,181,191,197,199,211,227,233,239,251,257,263,269,281,293,307,311,317,337,347,353,359,379,389,401,409",
+   "formula": "a(n)+2 = A139690(n).\nSum_{n>=1} 1/a(n) converges (Zhou, 2009). - _Amiram Eldar_, Jun 10 2021",
+   "keywords": "nonn",
+   "author": "_Paul Muljadi_, Jul 31 2005",
+   "mine": false
+  },
+  {
+   "anum": "A006562",
+   "name": "Balanced primes (of order one): primes which are the average of the previous prime and the following prime.",
+   "data": "5,53,157,173,211,257,263,373,563,593,607,653,733,947,977,1103,1123,1187,1223,1367,1511,1747,1753,1907,2287,2417,2677,2903,2963,3307,3313,3637,3733,4013,4409,4457,4597,4657,4691,4993,5107,5113,5303,5387,5393",
+   "formula": "2*p_n = p_(n-1) + p_(n+1).\nEquals { p = prime(k) | A118534(k) = prime(k-1) }. - _R\u00e9mi Eismann_, Nov 30 2009\na(n) = A000040(A064113(n) + 1) = (A122535(n) + A181424(n)) / 2. - _Reinhard Zumkeller_, Jan 20 2012\na(n) = A122535(n) + A117217(n). - _Zak Seidov_, Feb 14 2013\nEquals A145025 intersect A000040 = A145025 \\ A024675. - _M. F. Hasler_, Jun 01 2013\nConjecture: Limit_{n->oo} n*(log(a(n)))^2 / a(n) = 1/2. - _Alain Rocchelli_, Mar 21 2024\nConjecture: The asymptotic limit of the average of a(n+1)-a(n) is equivalent to 2*(log(a(n)))^2. Otherwise formulated: 2 * Sum_{n=1..N} (log(a(n)))^2 ~ a(N). - _Alain Rocchelli_, Mar 23 2024",
+   "keywords": "nonn,easy,nice",
+   "author": "_N. J. A. Sloane_ and _Robert G. Wilson v_",
+   "mine": false
+  },
+  {
+   "anum": "A002144",
+   "name": "Pythagorean primes: primes of the form 4*k + 1.",
+   "data": "5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197,229,233,241,257,269,277,281,293,313,317,337,349,353,373,389,397,401,409,421,433,449,457,461,509,521,541,557,569,577,593,601,613,617",
+   "formula": "Odd primes of form x^2 + y^2, (x=A002331, y=A002330, with x < y) or of form u^2 + 4*v^2, (u = A002972, v = A002973, with u odd). - _Lekraj Beedassy_, Jul 16 2004\np^2 - 1 = 12*Sum_{i = 0..floor(p/4)} floor(sqrt(i*p)) where p = a(n) = 4*n + 1. [Shirali]\na(n) = A000290(A002972(n)) + A000290(2*A002973(n)) = A000290(A002331(n+1)) + A000290(A002330(n+1)). - _Reinhard Zumkeller_, Feb 16 2010\na(n) = A002972(n)^2 + (2*A002973(n))^2, n >= 1. See the _Jean-Christophe Herv\u00e9_ Nov 11 2013 comment. - _Wolfdieter Lang_, Jan 13 2015\na(n) = 4*A005098(n) + 1. - _Zak Seidov_, Sep 16 2018\nFrom _Vaclav Kotesovec_, Apr 30 2020: (Start)\nProduct_{k>=1} (1 - 1/a(k)^2) = A088539.\nProduct_{k>=1} (1 + 1/a(k)^2) = A243380.\nProduct_{k>=1} (1 - 1/a(k)^3) = A334425.\nProduct_{k>=1} (1 + 1/a(k)^3) = A334424.\nProduct_{k>=1} (1 - 1/a(k)^4) = A334446.\nProduct_{k>=1} (1 + 1/a(k)^4) = A334445.\nProduct_{k>=1} (1 - 1/a(k)^5) = A334450.\nProduct_{k>=1} (1 + 1/a(k)^5) = A334449. (End)\nFrom _Vaclav Kotesovec_, May 05 2020: (Start)\nProduct_{k>=1} (1 + 1/A002145(k)) / (1 + 1/a(k)) = Pi/(4*A064533^2) = 1.3447728438248695625516649942427635670667319092323632111110962...\nProduct_{k>=1} (1 - 1/A002145(k)) / (1 - 1/a(k)) = Pi/(8*A064533^2) = 0.6723864219124347812758324971213817835333659546161816055555481... (End)\nSum_{k >= 1} 1/a(k)^s = (1/2) * Sum_{n >= 1 odd numbers} moebius(n) * log((2*n*s)! * zeta(n*s) * abs(EulerE(n*s - 1)) / (Pi^(n*s) * 2^(2*n*s) * BernoulliB(2*n*s) * (2^(n*s) + 1) * (n*s - 1)!))/n, s >= 3 odd number. - _Dimitris Valianatos_, May 21 2020\nLegendre symbol (-1, a(n)) = +1, for n >= 1. - _Wolfdieter Lang_, Mar 03 2021",
+   "keywords": "nonn,easy,nice",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A002145",
+   "name": "Primes of the form 4*k + 3.",
+   "data": "3,7,11,19,23,31,43,47,59,67,71,79,83,103,107,127,131,139,151,163,167,179,191,199,211,223,227,239,251,263,271,283,307,311,331,347,359,367,379,383,419,431,439,443,463,467,479,487,491,499,503,523,547,563,571",
+   "formula": "Remove from A000040 terms that are in A002313.\nIntersection of A000040 and A004767. - _Alonso del Arte_, Apr 22 2014\nFrom _Vaclav Kotesovec_, Apr 30 2020: (Start)\nProduct_{k>=1} (1 - 1/a(k)^2) = A243379.\nProduct_{k>=1} (1 + 1/a(k)^2) = A243381.\nProduct_{k>=1} (1 - 1/a(k)^3) = A334427.\nProduct_{k>=1} (1 + 1/a(k)^3) = A334426.\nProduct_{k>=1} (1 - 1/a(k)^4) = A334448.\nProduct_{k>=1} (1 + 1/a(k)^4) = A334447.\nProduct_{k>=1} (1 - 1/a(k)^5) = A334452.\nProduct_{k>=1} (1 + 1/a(k)^5) = A334451. (End)\nFrom _Vaclav Kotesovec_, May 05 2020: (Start)\nProduct_{k>=1} (1 + 1/a(k)) / (1 + 1/A002144(k)) = Pi/(4*A064533^2) = 1.3447728438248695625516649942427635670667319092323632111110962...\nProduct_{k>=1} (1 - 1/a(k)) / (1 - 1/A002144(k)) = Pi/(8*A064533^2) = 0.6723864219124347812758324971213817835333659546161816055555481... (End)\nSum_{k >= 1} 1/a(k)^s = (1/2) * Sum_{n >= 1 odd numbers} moebius(n) * log(2 * (2^(n*s) - 1) * (n*s - 1)! * zeta(n*s) / (Pi^(n*s) * abs(EulerE(n*s - 1))))/n, s >= 3 odd number. - _Dimitris Valianatos_, May 20 2020",
+   "keywords": "nonn,easy",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A003627",
+   "name": "Primes of the form 3n-1.",
+   "data": "2,5,11,17,23,29,41,47,53,59,71,83,89,101,107,113,131,137,149,167,173,179,191,197,227,233,239,251,257,263,269,281,293,311,317,347,353,359,383,389,401,419,431,443,449,461,467,479,491,503,509,521,557,563,569,587",
+   "formula": "From _R. J. Mathar_, Apr 03 2011: (Start)\nSum_{n>=1} 1/a(n)^2 = 0.30792... = A085548 - 1/9 - A175644.\nSum_{n>=1} 1/a(n)^3 = 0.134125... = A085541 - 1/27 - A175645. (End)",
+   "keywords": "nonn,easy",
+   "author": "_N. J. A. Sloane_ and _Mira Bernstein_",
+   "mine": false
+  },
+  {
+   "anum": "A000668",
+   "name": "Mersenne primes (primes of the form 2^n - 1).",
+   "data": "3,7,31,127,8191,131071,524287,2147483647,2305843009213693951,618970019642690137449562111,162259276829213363391578010288127,170141183460469231731687303715884105727",
+   "formula": "a(n) = sigma(A061652(n)) = A000203(A061652(n)). - _Omar E. Pol_, Apr 15 2008\na(n) = sigma(A019279(n)) = A000203(A019279(n)), provided that there are no odd superperfect numbers. - _Omar E. Pol_, May 10 2008\na(n) = A000225(A000043(n)). - _Omar E. Pol_, Aug 31 2008\na(n) = 2^A000043(n) - 1 = 2^(A000005(A061652(n))) - 1. - _Omar E. Pol_, Oct 27 2011\na(n) = A000040(A059305(n)) = A001348(A016027(n)). - _Omar E. Pol_, Jun 29 2012\na(n) = A007947(A000396(n))/2, provided that there are no odd perfect numbers. - _Omar E. Pol_, Feb 01 2013\na(n) = 4*A134709(n) + 3. - _Ivan N. Ianakiev_, Sep 07 2013\na(n) = A003056(A000396(n)), provided that there are no odd perfect numbers. - _Omar E. Pol_, Dec 19 2016\nSum_{n>=1} 1/a(n) = A173898. - _Amiram Eldar_, Feb 20 2021",
+   "keywords": "nonn,nice,hard",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A000043",
+   "name": "Mersenne exponents: primes p such that 2^p - 1 is prime. Then 2^p - 1 is called a Mersenne prime.",
+   "data": "2,3,5,7,13,17,19,31,61,89,107,127,521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,19937,21701,23209,44497,86243,110503,132049,216091,756839,859433,1257787,1398269,2976221,3021377,6972593,13466917,20996011,24036583,25964951,30402457,32582657,37156667,42643801,43112609,57885161,74207281,77232917,82589933",
+   "formula": "a(n) = log((1/2)*(1+sqrt(1+8*A000396(n))))/log(2). - _Artur Jasinski_, Sep 23 2008 (under the assumption there are no odd perfect numbers, _Joerg Arndt_, Feb 23 2014)\na(n) = A000005(A061652(n)). - _Omar E. Pol_, Aug 26 2009\na(n) = A000120(A000396(n)), assuming there are no odd perfect numbers. - _Omar E. Pol_, Oct 30 2013\na(n) = A001222(A000396(n)), assuming there are no odd perfect numbers. - _Ivan N. Ianakiev_, Mar 13 2026",
+   "keywords": "hard,nonn,nice,core",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  },
+  {
+   "anum": "A019434",
+   "name": "Fermat primes: primes of the form 2^(2^k) + 1, for some k >= 0.",
+   "data": "3,5,17,257,65537",
+   "formula": "a(n+1) = A180024(A049084(a(n))). - _Reinhard Zumkeller_, Aug 08 2010\na(n) = 1 + A001146(n-1), if 1 <= n <= 5. - _Omar E. Pol_, Jun 08 2018",
+   "keywords": "nonn,hard,nice",
+   "author": "_N. J. A. Sloane_, _David W. Wilson_",
+   "mine": false
+  },
+  {
+   "anum": "A080076",
+   "name": "Proth primes: primes of the form k*2^m + 1 with odd k < 2^m, m >= 1.",
+   "data": "3,5,13,17,41,97,113,193,241,257,353,449,577,641,673,769,929,1153,1217,1409,1601,2113,2689,2753,3137,3329,3457,4481,4993,6529,7297,7681,7937,9473,9601,9857,10369,10753,11393,11777,12161,12289,13313",
+   "formula": "Conjecture: a(n) ~ (n log n)^2 / 2. - _Thomas Ordowski_, Oct 19 2014\nSum_{n>=1} 1/a(n) is in the interval (0.7473924793, 0.7473924795) (Borsos et al., 2022). - _Amiram Eldar_, Jan 29 2022",
+   "keywords": "nonn",
+   "author": "_Eric W. Weisstein_, Jan 24 2003",
+   "mine": false
+  },
+  {
+   "anum": "A005109",
+   "name": "Class 1- (or Pierpont) primes: primes of the form 2^t*3^u + 1.",
+   "data": "2,3,5,7,13,17,19,37,73,97,109,163,193,257,433,487,577,769,1153,1297,1459,2593,2917,3457,3889,10369,12289,17497,18433,39367,52489,65537,139969,147457,209953,331777,472393,629857,746497,786433,839809,995329,1179649,1492993,1769473,1990657",
+   "formula": "A122257(a(n)) = 1; A122258(n) = number of Pierpont primes <= n; A122260 gives numbers having only Pierpont primes as factors. - _Reinhard Zumkeller_, Aug 29 2006\n{primes p: A126805(PrimePi(p)) = 1}. - _R. J. Mathar_, Sep 24 2012\na(n) = 2^A374577(n) * 3^A374578(n) + 1. - _Amiram Eldar_, Sep 02 2024",
+   "keywords": "nonn,nice,easy",
+   "author": "_N. J. A. Sloane_, _Simon Plouffe_",
+   "mine": false
+  },
+  {
+   "anum": "A007505",
+   "name": "Primes of form 3*2^k - 1.",
+   "data": "2,5,11,23,47,191,383,6143,786431,51539607551,824633720831,26388279066623,108086391056891903,55340232221128654847,226673591177742970257407,59421121885698253195157962751,30423614405477505635920876929023",
+   "formula": "a(n) = 3*2^A002235(n)-1. - _Zak Seidov_, Jul 21 2016",
+   "keywords": "nonn,nice",
+   "author": "_N. J. A. Sloane_, _Robert G. Wilson v_",
+   "mine": false
+  },
+  {
+   "anum": "A050920",
+   "name": "Cullen primes: primes of the form n*2^n+1.",
+   "data": "3,393050634124102232869567034555427371542904833",
+   "formula": "a(n) = A002064(A005849(n)).",
+   "keywords": "nonn,nice,bref",
+   "author": "_N. J. A. Sloane_, Dec 30 1999",
+   "mine": false
+  },
+  {
+   "anum": "A050918",
+   "name": "Woodall primes: primes of form k*2^k-1.",
+   "data": "7,23,383,32212254719,2833419889721787128217599,195845982777569926302400511,4776913109852041418248056622882488319,1307960347852357218937346147315859062783,225251798594466661409915431774713195745814267044878909733007331390393510002687",
+   "formula": "a(n) = A002234(n)*2^A002234(n) - 1. - _M. F. Hasler_, May 10 2017",
+   "keywords": "nonn,easy,nice",
+   "author": "_N. J. A. Sloane_, Dec 30 1999",
+   "mine": false
+  },
+  {
+   "anum": "A088054",
+   "name": "Factorial primes: primes which are within 1 of a factorial number.",
+   "data": "2,3,5,7,23,719,5039,39916801,479001599,87178291199,10888869450418352160768000001,265252859812191058636308479999999,263130836933693530167218012159999999,8683317618811886495518194401279999999",
+   "formula": "",
+   "keywords": "easy,nice,nonn",
+   "author": "Christopher M. Tomaszewski (cmt1288(AT)comcast.net), Nov 02 2003",
+   "mine": false
+  },
+  {
+   "anum": "A228486",
+   "name": "Near primorial primes: primes p such that p+1 or p-1 is a primorial number (A002110).",
+   "data": "2,3,5,7,29,31,211,2309,2311,30029,200560490131,304250263527209,23768741896345550770650537601358309",
+   "formula": "A057705 UNION {primes p such that p-1 is a primorial number} = {primes p such that p+1 is a primorial number (A002110)} UNION {primes p such that p-1 is a primorial number}.",
+   "keywords": "nonn",
+   "author": "_Jonathan Vos Post_, Aug 22 2013",
+   "mine": false
+  },
+  {
+   "anum": "A246655",
+   "name": "Prime powers: numbers of the form p^k where p is a prime and k >= 1.",
+   "data": "2,3,4,5,7,8,9,11,13,16,17,19,23,25,27,29,31,32,37,41,43,47,49,53,59,61,64,67,71,73,79,81,83,89,97,101,103,107,109,113,121,125,127,128,131,137,139,149,151,157,163,167,169,173,179,181,191,193,197,199,211",
+   "formula": "a(n) is characterized by A001221(a(n)) = 1.\na(n) is characterized by A014963(a(n)) != 1.\nEuler's A000010(a(n)) = a(n)*(1 - 1/A014963(a(n))).\nAll three relations above are not true for A000961(n) instead of a(n).\nSum_{k=1..n} 1/a(k) ~ log(log(a(n))) + A077761 + A136141. - _Fran\u00e7ois Hupp\u00e9_, Jul 31 2024",
+   "keywords": "nonn,nice,core,easy,changed",
+   "author": "_Peter Luschny_ and _Franklin T. Adams-Watters_, Sep 01 2014",
+   "mine": false
+  },
+  {
+   "anum": "A001358",
+   "name": "Semiprimes (or biprimes): products of two primes.",
+   "data": "4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49,51,55,57,58,62,65,69,74,77,82,85,86,87,91,93,94,95,106,111,115,118,119,121,122,123,129,133,134,141,142,143,145,146,155,158,159,161,166,169,177,178,183,185,187",
+   "formula": "a(n) ~ n*log(n)/log(log(n)) as n -> infinity [Landau, p. 211], [Ayoub].\nRecurrence: a(1) = 4; for n > 1, a(n) = smallest composite number which is not a multiple of any of the previous terms. - _Amarnath Murthy_, Nov 10 2002\nA174956(a(n)) = n. - _Reinhard Zumkeller_, Apr 03 2010\na(n) = A088707(n) - 1. - _Reinhard Zumkeller_, Feb 20 2012\nSum_{n>=1} 1/a(n)^s = (1/2)*(P(s)^2 + P(2*s)), where P is the prime zeta function [arXiv:0803.0900]. - _Enrique P\u00e9rez Herrero_, Jun 24 2012\nsigma(a(n)) + phi(a(n)) - mu(a(n)) = 2*a(n) + 1. mu(a(n)) = ceiling(sqrt(a(n))) - floor(sqrt(a(n))). - _Wesley Ivan Hurt_, May 21 2013\nmu(a(n)) = -Omega(a(n)) + omega(a(n)) + 1, where mu is the Moebius function (A008683), Omega is the count of prime factors with repetition, and omega is the count of distinct prime factors. - _Alonso del Arte_, May 09 2014\na(n) = A078840(2,n). - _R. J. Mathar_, Jan 30 2019\nA100484 UNION A046315. - _R. J. Mathar_, Apr 19 2023\nConjecture: a(n)/n ~ (log(n)/log(log(n)))*(1-(M/log(log(n)))) as n -> oo, where M is Mertens's constant (A077761). - _Alain Rocchelli_, Feb 02 2025\nSum 1/a(n)^2 = A117543.  - _R. J. Mathar_, Sep 15 2026",
+   "keywords": "nonn,easy,nice,core",
+   "author": "_N. J. A. Sloane_, _R. K. Guy_",
+   "mine": false
+  },
+  {
+   "anum": "A007304",
+   "name": "Sphenic numbers: products of 3 distinct primes.",
+   "data": "30,42,66,70,78,102,105,110,114,130,138,154,165,170,174,182,186,190,195,222,230,231,238,246,255,258,266,273,282,285,286,290,310,318,322,345,354,357,366,370,374,385,399,402,406,410,418,426,429,430,434,435,438",
+   "formula": "A008683(a(n)) = -1.\nA000005(a(n)) = 8. - _R. J. Mathar_, Aug 14 2009\nA002033(a(n)-1) = 13. - _Juri-Stepan Gerasimov_, Oct 07 2009, _R. J. Mathar_, Oct 14 2009\nA178254(a(n)) = 36. - _Reinhard Zumkeller_, May 24 2010\nA050326(a(n)) = 5, subsequence of A225228. - _Reinhard Zumkeller_, May 03 2013\na(n) ~ 2n log n/(log log n)^2. - _Charles R Greathouse IV_, Sep 14 2015\nSum 1/a(n)^2 = A382236. - _R. J. Mathar_, Sep 15 2026",
+   "keywords": "nonn,easy",
+   "author": "_Simon Plouffe_",
+   "mine": false
+  },
+  {
+   "anum": "A014612",
+   "name": "Numbers that are the product of exactly three (not necessarily distinct) primes.",
+   "data": "8,12,18,20,27,28,30,42,44,45,50,52,63,66,68,70,75,76,78,92,98,99,102,105,110,114,116,117,124,125,130,138,147,148,153,154,164,165,170,171,172,174,175,182,186,188,190,195,207,212,222,230,231,236,238,242,244",
+   "formula": "Product p_i^e_i with Sum e_i = 3.\na(n) ~ 2n log n / (log log n)^2 as n -> infinity [Landau, p. 211].\nTau(a(n)) = 2 * (omega(a(n)) + 1) = 2*A083399(a(n)), where tau = A000005 and omega = A001221. - _Wesley Ivan Hurt_, Jun 28 2013\na(n) = A078840(3,n). - _R. J. Mathar_, Jan 30 2019\nSum 1/a(n)^2 = A131653. - _R. J. Mathar_, Sep 15 2026",
+   "keywords": "nonn",
+   "author": "_Eric W. Weisstein_",
+   "mine": false
+  },
+  {
+   "anum": "A002997",
+   "name": "Carmichael numbers: composite numbers k such that a^(k-1) == 1 (mod k) for every a coprime to k.",
+   "data": "561,1105,1729,2465,2821,6601,8911,10585,15841,29341,41041,46657,52633,62745,63973,75361,101101,115921,126217,162401,172081,188461,252601,278545,294409,314821,334153,340561,399001,410041,449065,488881,512461,530881,552721",
+   "formula": "Sum_{n>=1} 1/a(n) is in the interval (0.004706, 27.8724) (Bayless and Kinlaw, 2017). The upper bound was reduced to 0.0058 by Kinlaw (2023). - _Amiram Eldar_, Oct 26 2020, Feb 24 2024",
+   "keywords": "nonn,nice",
+   "author": "_N. J. A. Sloane_",
+   "mine": false
+  }
+ ]
+}

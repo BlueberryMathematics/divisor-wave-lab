@@ -1,0 +1,21 @@
+{
+ "where": "tester",
+ "engine": "claude",
+ "mode": "orchestrate",
+ "rounds": 14,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 150.0,
+ "theme": "prime sieves",
+ "id": "20261201-041638-a560",
+ "machine": "leos-macbook-pro",
+ "state": "requested",
+ "round": 0,
+ "proposed": 0,
+ "added": 0,
+ "supported": 0,
+ "created": "2026-12-01T04:16:38",
+ "updated": "",
+ "error": "",
+ "log": []
+}

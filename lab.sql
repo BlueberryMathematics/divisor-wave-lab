@@ -40279,6 +40279,169 @@ INSERT INTO "formulas" VALUES(1418,'q-even-semiprime-filter','Q Even Semiprime F
 
         return result
 ','["m"]','{"N": {}, "Y": {}}',NULL,'c14e0a2032da3f0d','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Zeros at even semiprimes via sinc and sine products.','2026-11-29T20:09:22','2026-11-29T20:09:22');
+INSERT INTO "formulas" VALUES(1419,'q-twin-lesser-sin-ratio','Q Twin Lesser Sin Ratio','product','qwen','\frac{\sin(\pi z)}{\prod_{k=2}^{\lfloor x\rfloor}\frac{\sin(\pi z/k)}{z-k}\prod_{k=2}^{\lfloor x\rfloor+2}\frac{\sin(\pi (z+2)/k)}{z+2-k}}','sin(pi*z)/Product(sin(pi*z/k)*Product(sin(pi*(z + 2)/k)/(-k + z + 2), (k, 2, floor(x) + 2))/(z - k), (k, 2, floor(x)))','def q_twin_lesser_sin_ratio_vec(Z, X, Y):
+    return _div(np.sin(np.pi * Z), _prod(lambda k: _div(_prod(lambda k: _div(np.sin(_div(np.pi * (2 + Z), k)), (2 + Z - k)), 2, (2 + np.floor(X))) * np.sin(_div(np.pi * Z, k)), (Z - k)), 2, np.floor(X)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twin_lesser_sin_ratio(self, z, Normalize_type):
+        """
+        Q Twin Lesser Sin Ratio
+        f(z) = \frac{\sin{\left(\pi z \right)}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \frac{\sin{\left(\frac{\pi z}{k} \right)} \prod_{k=2}^{\left\lfloor{x}\right\rfloor + 2} \frac{\sin{\left(\frac{\pi \left(z + 2\right)}{k} \right)}}{- k + z + 2}}{z - k}}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.sin(math.pi * (z_real + 1j * z_imag)), np.prod([_div(np.prod([_div(np.sin(_div(math.pi * (2 + (z_real + 1j * z_imag)), k)), (2 + (z_real + 1j * z_imag) - k)) for k in range(2, int((2 + int(z_real))) + 1)]) * np.sin(_div(math.pi * (z_real + 1j * z_imag), k)), ((z_real + 1j * z_imag) - k)) for k in range(2, int(z_real) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,'18acc8158a2579c0','compiles','qwen,round0',NULL,NULL,'chat','','2026-12-01T04:17:20','2026-12-01T04:17:20');
+INSERT INTO "formulas" VALUES(1420,'q-twincosdenom','Q TwinCosDenom','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{k}\right)}{\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi (z+2)}{k}\right)}\right|^{-m}','Abs(Product(cos(pi*z/k), (k, 2, floor(x)))/Product(cos(pi*(z + 2)/k), (k, 2, floor(x))))**(-m)','def q_twincosdenom_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: np.cos(_div(np.pi * Z, k)), 2, np.floor(X)), _prod(lambda k: np.cos(_div(np.pi * (2 + Z), k)), 2, np.floor(X)))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twincosdenom(self, z, Normalize_type):
+        """
+        Q TwinCosDenom
+        f(z) = \left|{\frac{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi z}{k} \right)}}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi \left(z + 2\right)}{k} \right)}}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([np.cos(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]), np.prod([np.cos(_div(math.pi * (2 + (z_real + 1j * z_imag)), k)) for k in range(2, int(z_real) + 1)])))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'79dcfdfda8c60f67','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Ratio of cosines at z and z+2 to detect twin primes via denominator zeros.','2026-12-01T04:18:33','2026-12-01T04:18:33');
+INSERT INTO "formulas" VALUES(1421,'q-twinpolecube','Q TwinPoleCube','product','qwen','\left|\frac{\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(1-\frac{z^{3}}{(n k)^{3}}\right)}{\prod_{n=2}^{\lfloor x\rfloor}\sin\left(\pi \frac{z}{n}\right)}\right|^{-m}','Abs(Product(1 - z**3/(k**3*n**3), (k, 2, floor(x)), (n, 2, floor(x)))/Product(sin(pi*z/n), (n, 2, floor(x))))**(-m)','def q_twinpolecube_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: _prod(lambda n: 1 - _div(_pow(Z, 3), k ** 3 * n ** 3), 2, np.floor(X)), 2, np.floor(X)), _prod(lambda n: np.sin(_div(np.pi * Z, n)), 2, np.floor(X)))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twinpolecube(self, z, Normalize_type):
+        """
+        Q TwinPoleCube
+        f(z) = \left|{\frac{\prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \left(1 - \frac{z^{3}}{k^{3} n^{3}}\right)}{\prod_{n=2}^{\left\lfloor{x}\right\rfloor} \sin{\left(\frac{\pi z}{n} \right)}}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([np.prod([1 - _div((z_real + 1j * z_imag) ** 3, k ** 3 * n ** 3) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]), np.prod([np.sin(_div(math.pi * (z_real + 1j * z_imag), n)) for n in range(2, int(z_real) + 1)])))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'e50947667bda90ce','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Normalises cube product by sine to focus on poles at composite z, then checks z and z+2.','2026-12-01T04:18:35','2026-12-01T04:18:35');
+INSERT INTO "formulas" VALUES(1422,'q-twinsumcube','Q TwinSumCube','product','qwen','\left|\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(1-\frac{z^{3}}{(n k)^{3}}\right)\right|^{-m} + \left|\prod_{n=2}^{\lfloor x\rfloor}\prod_{k=2}^{\lfloor x\rfloor}\left(1-\frac{(z+2)^{3}}{(n k)^{3}}\right)\right|^{-m}','Abs(Product(1 - z**3/(k**3*n**3), (k, 2, floor(x)), (n, 2, floor(x))))**(-m) + Abs(Product(1 - (z + 2)**3/(k**3*n**3), (k, 2, floor(x)), (n, 2, floor(x))))**(-m)','def q_twinsumcube_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_prod(lambda k: _prod(lambda n: 1 - _div(_pow(Z, 3), k ** 3 * n ** 3), 2, np.floor(X)), 2, np.floor(X))), -m) + _pow(np.abs(_prod(lambda k: _prod(lambda n: 1 - _div(_pow(2 + Z, 3), k ** 3 * n ** 3), 2, np.floor(X)), 2, np.floor(X))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twinsumcube(self, z, Normalize_type):
+        """
+        Q TwinSumCube
+        f(z) = \left|{\prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \left(1 - \frac{z^{3}}{k^{3} n^{3}}\right)}\right|^{- m} + \left|{\prod_{\substack{2 \leq k \leq \left\lfloor{x}\right\rfloor\\2 \leq n \leq \left\lfloor{x}\right\rfloor}} \left(1 - \frac{\left(z + 2\right)^{3}}{k^{3} n^{3}}\right)}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(np.prod([np.prod([1 - _div((z_real + 1j * z_imag) ** 3, k ** 3 * n ** 3) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]))) ** (-self.m) + (abs(np.prod([np.prod([1 - _div((2 + (z_real + 1j * z_imag)) ** 3, k ** 3 * n ** 3) for n in range(2, int(z_real) + 1)]) for k in range(2, int(z_real) + 1)]))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'14af7a29c827b9f1','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Sums cube products at z and z+2 to highlight twin-like behavior via pole locations.','2026-12-01T04:18:37','2026-12-01T04:18:37');
+INSERT INTO "formulas" VALUES(1423,'q-twinpolesum','Q TwinPoleSum','product','qwen','\left|\frac{1}{\prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi z}{k}\right) + \prod_{k=2}^{\lfloor x\rfloor}\cos\left(\frac{\pi (z+2)}{k}\right)}\right|^{-m}','Abs(1/(Product(cos(pi*z/k), (k, 2, floor(x))) + Product(cos(pi*(z + 2)/k), (k, 2, floor(x)))))**(-m)','def q_twinpolesum_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_pow(_prod(lambda k: np.cos(_div(np.pi * Z, k)), 2, np.floor(X)) + _prod(lambda k: np.cos(_div(np.pi * (2 + Z), k)), 2, np.floor(X)), -1)), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twinpolesum(self, z, Normalize_type):
+        """
+        Q TwinPoleSum
+        f(z) = \left|{\frac{1}{\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi z}{k} \right)} + \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \cos{\left(\frac{\pi \left(z + 2\right)}{k} \right)}}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs((np.prod([np.cos(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]) + np.prod([np.cos(_div(math.pi * (2 + (z_real + 1j * z_imag)), k)) for k in range(2, int(z_real) + 1)])) ** (-1))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'cd870898ebedc686','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Sum of cos products at z and z+2, inverted to create poles.','2026-12-01T04:18:40','2026-12-01T04:18:40');
+INSERT INTO "formulas" VALUES(1424,'q-twinpoleprod','Q TwinPoleProd','product','qwen','\left|\frac{\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi z}{k}\right)}{\sin(\pi z)}\cdot\frac{\prod_{k=2}^{\lfloor x\rfloor}\sin\left(\frac{\pi (z+2)}{k}\right)}{\sin(\pi (z+2))}\right|^{-m}','Abs(Product(sin(pi*z/k), (k, 2, floor(x)))*Product(sin(pi*(z + 2)/k), (k, 2, floor(x)))/(sin(pi*z)*sin(pi*(z + 2))))**(-m)','def q_twinpoleprod_vec(Z, X, Y, *, m=1.0):
+    return _pow(np.abs(_div(_prod(lambda k: np.sin(_div(np.pi * Z, k)), 2, np.floor(X)) * _prod(lambda k: np.sin(_div(np.pi * (2 + Z), k)), 2, np.floor(X)), np.sin(np.pi * Z) * np.sin(np.pi * (2 + Z)))), -m)
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_twinpoleprod(self, z, Normalize_type):
+        """
+        Q TwinPoleProd
+        f(z) = \left|{\frac{\left(\prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin{\left(\frac{\pi z}{k} \right)}\right) \prod_{k=2}^{\left\lfloor{x}\right\rfloor} \sin{\left(\frac{\pi \left(z + 2\right)}{k} \right)}}{\sin{\left(\pi z \right)} \sin{\left(\pi \left(z + 2\right) \right)}}}\right|^{- m}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        if Normalize_type == ''Y'':
+            self.m = 1.0
+        else:
+            self.m = 1.0
+
+        result = (abs(_div(np.prod([np.sin(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int(z_real) + 1)]) * np.prod([np.sin(_div(math.pi * (2 + (z_real + 1j * z_imag)), k)) for k in range(2, int(z_real) + 1)]), np.sin(math.pi * (z_real + 1j * z_imag)) * np.sin(math.pi * (2 + (z_real + 1j * z_imag)))))) ** (-self.m)
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','["m"]','{"N": {}, "Y": {}}',NULL,'11fe024d40bde443','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Normalized composite indicators at z and z+2; zeros when both are composite.','2026-12-01T04:18:41','2026-12-01T04:18:41');
 CREATE TABLE hypotheses (
   id INTEGER PRIMARY KEY, statement TEXT, predictions TEXT, evidence TEXT DEFAULT '', status TEXT DEFAULT 'open',
   results TEXT, created TEXT, updated TEXT);
@@ -41203,6 +41366,13 @@ INSERT INTO "hypotheses" VALUES(918,'[r0] Prime-Square Sieve: zero_at:nonsquaref
 INSERT INTO "hypotheses" VALUES(919,'[r0] Semiprime Sieve: zero_at:squarefree','[{"formula": "1413", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Semiprime Sieve"}]','','refuted','[{"formula": "1413", "expect": "zero_at:squarefree", "points": "2:60", "name": "Q Semiprime Sieve", "pass": false, "detail": "zeros at 0/36 squarefree, and at 0 other integers []"}]','2026-11-29T20:09:21','2026-11-29T20:09:21');
 INSERT INTO "hypotheses" VALUES(920,'[r0] Prime-Square Sieve: zero_at:nonsquarefree','[{"formula": "1417", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve"}]','','refuted','[{"formula": "1417", "expect": "zero_at:nonsquarefree", "points": "2:60", "name": "Q Prime-Square Sieve", "pass": false, "detail": "zeros at 0/23 nonsquarefree, and at 0 other integers []"}]','2026-11-29T20:09:22','2026-11-29T20:09:22');
 INSERT INTO "hypotheses" VALUES(921,'[r0] Even Semiprime Filter: zero_at:even','[{"formula": "1418", "expect": "zero_at:even", "points": "2:60", "name": "Q Even Semiprime Filter"}]','','refuted','[{"formula": "1418", "expect": "zero_at:even", "points": "2:60", "name": "Q Even Semiprime Filter", "pass": false, "detail": "zeros at 0/30 even, and at 0 other integers []"}]','2026-11-29T20:09:23','2026-11-29T20:09:23');
+INSERT INTO "hypotheses" VALUES(922,'[r0] Twin Lesser Sin Ratio: zero_at:twin_lesser','[{"formula": "1419", "expect": "zero_at:twin_lesser", "points": "2:60", "name": "Q Twin Lesser Sin Ratio"}]','','refuted','[{"formula": "1419", "expect": "zero_at:twin_lesser", "points": "2:60", "name": "Q Twin Lesser Sin Ratio", "pass": false, "detail": "zeros at 3/7 twin_lesser, and at 0 other integers []"}]','2026-12-01T04:17:23','2026-12-01T04:17:23');
+INSERT INTO "hypotheses" VALUES(923,'[r0] Calib Prime Ratio: zero_at:primes','[{"formula": "1378", "expect": "zero_at:primes", "points": "2:60", "name": "Q L Sin-Over-Composite-Prime"}]','','supported','[{"formula": "1378", "expect": "zero_at:primes", "points": "2:60", "name": "Q L Sin-Over-Composite-Prime", "pass": true, "detail": "zeros at 17/17 primes, and at 0 other integers []"}]','2026-12-01T04:17:37','2026-12-01T04:17:37');
+INSERT INTO "hypotheses" VALUES(924,'[r0] TwinCosDenom: pole_at:twin_lesser','[{"formula": "1420", "expect": "pole_at:twin_lesser", "points": "2:60", "name": "Q TwinCosDenom"}]','','refuted','[{"formula": "1420", "expect": "pole_at:twin_lesser", "points": "2:60", "name": "Q TwinCosDenom", "pass": false, "detail": "poles at 0/7 twin_lesser, and at 18 other integers [6, 9, 14, 15, 18, 21, 27, 30]"}]','2026-12-01T04:18:35','2026-12-01T04:18:35');
+INSERT INTO "hypotheses" VALUES(925,'[r0] TwinPoleCube: pole_at:not_twin_lesser','[{"formula": "1421", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleCube"}]','','refuted','[{"formula": "1421", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleCube", "pass": false, "detail": "poles at 0/52 not_twin_lesser, and at 0 other integers []"}]','2026-12-01T04:18:37','2026-12-01T04:18:37');
+INSERT INTO "hypotheses" VALUES(926,'[r0] TwinSumCube: zero_at:twin_primes','[{"formula": "1422", "expect": "zero_at:twin_primes", "points": "2:60", "name": "Q TwinSumCube"}]','','refuted','[{"formula": "1422", "expect": "zero_at:twin_primes", "points": "2:60", "name": "Q TwinSumCube", "pass": false, "detail": "zeros at 0/12 twin_primes, and at 0 other integers []"}]','2026-12-01T04:18:39','2026-12-01T04:18:40');
+INSERT INTO "hypotheses" VALUES(927,'[r0] TwinPoleSum: pole_at:not_twin_lesser','[{"formula": "1423", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleSum"}]','','refuted','[{"formula": "1423", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleSum", "pass": false, "detail": "poles at 0/52 not_twin_lesser, and at 0 other integers []"}]','2026-12-01T04:18:41','2026-12-01T04:18:41');
+INSERT INTO "hypotheses" VALUES(928,'[r0] TwinPoleProd: pole_at:not_twin_lesser','[{"formula": "1424", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleProd"}]','','refuted','[{"formula": "1424", "expect": "pole_at:not_twin_lesser", "points": "2:60", "name": "Q TwinPoleProd", "pass": false, "detail": "poles at 47/52 not_twin_lesser, and at 0 other integers []"}]','2026-12-01T04:18:43','2026-12-01T04:18:43');
 CREATE TABLE oeis_entries (
   anum TEXT PRIMARY KEY, name TEXT, data TEXT, formula TEXT, keywords TEXT, author TEXT,
   mine INTEGER DEFAULT 0, formula_ids TEXT DEFAULT '', fetched TEXT);
@@ -42673,6 +42843,12 @@ INSERT INTO "scores" VALUES(1319,1415,0.7174,'{"mathematical_interest": 0.98, "n
 INSERT INTO "scores" VALUES(1320,1416,0.713,'{"mathematical_interest": 0.96, "novelty": 0.14, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.339, "feasibility": 1.0}','{"term_settling": 0.9998446168768608, "real_axis_dips": 28, "log10_range": 33.57}',356,'2026-11-29T20:09:21');
 INSERT INTO "scores" VALUES(1321,1417,0.7328,'{"mathematical_interest": 0.98, "novelty": 0.187, "complexity": 0.852, "convergence": 1.0, "pattern_similarity": 0.484, "feasibility": 1.0}','{"term_settling": 0.9998446168768602, "real_axis_dips": 29, "log10_range": 35.94}',356,'2026-11-29T20:09:22');
 INSERT INTO "scores" VALUES(1322,1418,0.7336,'{"mathematical_interest": 0.96, "novelty": 0.182, "complexity": 0.914, "convergence": 1.0, "pattern_similarity": 0.467, "feasibility": 1.0}','{"term_settling": 0.9998446168768602, "real_axis_dips": 28, "log10_range": 33.46}',115,'2026-11-29T20:09:23');
+INSERT INTO "scores" VALUES(1323,1419,0.5644,'{"mathematical_interest": 0.6, "novelty": 0.204, "complexity": 0.779, "convergence": 0.505, "pattern_similarity": 0.541, "feasibility": 1.0}','{"term_settling": 0.9993191533741875, "real_axis_dips": 10, "log10_range": 305.03}',372,'2026-12-01T04:17:23');
+INSERT INTO "scores" VALUES(1324,1420,0.7267,'{"mathematical_interest": 0.96, "novelty": 0.155, "complexity": 0.99, "convergence": 0.999, "pattern_similarity": 0.383, "feasibility": 1.0}','{"term_settling": 0.9988196538779667, "real_axis_dips": 28, "log10_range": 15.57}',348,'2026-12-01T04:18:35');
+INSERT INTO "scores" VALUES(1325,1421,0.7753,'{"mathematical_interest": 0.96, "novelty": 0.231, "complexity": 0.961, "convergence": 1.0, "pattern_similarity": 0.633, "feasibility": 1.0}','{"term_settling": 0.9998186774871678, "real_axis_dips": 28, "log10_range": 9.19}',344,'2026-12-01T04:18:37');
+INSERT INTO "scores" VALUES(1326,1422,0.6706,'{"mathematical_interest": 0.88, "novelty": 0.237, "complexity": 0.368, "convergence": 1.0, "pattern_similarity": 0.654, "feasibility": 1.0}','{"term_settling": 0.9999570948956868, "real_axis_dips": 24, "log10_range": 17.74}',48,'2026-12-01T04:18:39');
+INSERT INTO "scores" VALUES(1327,1423,0.7693,'{"mathematical_interest": 1.0, "novelty": 0.202, "complexity": 1.0, "convergence": 0.992, "pattern_similarity": 0.534, "feasibility": 1.0}','{"term_settling": 0.9993601945453949, "real_axis_dips": 37, "log10_range": 16.15}',36,'2026-12-01T04:18:41');
+INSERT INTO "scores" VALUES(1328,1424,0.6844,'{"mathematical_interest": 0.84, "novelty": 0.201, "complexity": 0.698, "convergence": 1.0, "pattern_similarity": 0.531, "feasibility": 1.0}','{"term_settling": 0.9998186774871678, "real_axis_dips": 22, "log10_range": 35.2}',356,'2026-12-01T04:18:43');
 CREATE TABLE sequences (
   id INTEGER PRIMARY KEY, formula_id INTEGER REFERENCES formulas(id), label TEXT, offset INTEGER, terms TEXT,
   integer INTEGER, method TEXT, created TEXT);

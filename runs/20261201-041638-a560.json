@@ -1,0 +1,30 @@
+{
+ "where": "tester",
+ "engine": "claude",
+ "mode": "orchestrate",
+ "rounds": 14,
+ "per_round": 8,
+ "workers": 4,
+ "max_minutes": 150.0,
+ "theme": "prime sieves",
+ "id": "20261201-041638-a560",
+ "machine": "tester",
+ "state": "running",
+ "round": 1,
+ "proposed": 5,
+ "added": 5,
+ "supported": 0,
+ "created": "2026-12-01T04:16:38",
+ "updated": "2026-12-01T04:18:56",
+ "error": "",
+ "log": [
+  "04:16:55 claude orchestrating (14 rounds x 4 workers)",
+  "04:16:58 $ lab top-formulas --limit 10; lab list-hypotheses --status supported",
+  "04:17:04 $ lab search-formulas \"twin\" | head -c 3000; echo; lab search-formulas \"Composite-Prime\" | head -c 2000",
+  "04:17:08 $ lab show-formula 1378",
+  "04:17:19 $ lab add-and-test \"\\frac{\\sin(\\pi z)}{\\prod_{k=2}^{\\lfloor x\\rfloor}\\frac{\\sin(\\pi z/k)}{z-k}\\prod_{k=2}^{\\lfloor x\\rfloor+2}\\frac{\\sin(\\pi (z+2)/k)}{z+2-k}}\" --name \"Twin Lesser Sin Ratio\" --predict \"",
+  "04:17:36 $ lab add-and-test \"\\frac{\\sin(\\pi z)}{\\prod_{k=2}^{\\lfloor x\\rfloor}\\frac{\\sin(\\pi z/k)}{z-k}}\" --name \"Calib Prime Ratio\" --predict \"zero_at:primes\"; lab list-hypotheses --status refuted | head -c 250",
+  "04:17:43 claude: Calibrated the checker: the known prime ratio passes 17/17, but my own twin-lesser ratio only caught 3/7 twin lessers. Now running proposer batches, starting with twin primes.",
+  "04:17:45 $ lab propose-batch \"twin prime sieve: combine a composite indicator at z and at z+2 (product or sum of prod sin(pi z/k)/(z-k) and the same at z+2) so zeros or poles land on twin_lesser, twin_primes or "
+ ]
+}

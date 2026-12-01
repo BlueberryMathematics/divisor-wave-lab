@@ -1,8 +1,8 @@
 {
  "name": "tester",
- "state": "idle",
- "run_id": null,
- "round": 0,
- "rounds": 0,
- "updated": "2026-12-01T04:15:45"
+ "state": "running",
+ "run_id": "20261201-041638-a560",
+ "round": 1,
+ "rounds": 14,
+ "updated": "2026-12-01T04:18:56"
 }

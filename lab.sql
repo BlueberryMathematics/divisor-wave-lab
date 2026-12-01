@@ -41718,6 +41718,29 @@ INSERT INTO "formulas" VALUES(1474,'q-balancedsinprod','Q BalancedSinProd','prod
 
         return result
 ','["m"]','{"N": {}, "Y": {}}',NULL,'a1dab835a280dfc8','compiles','qwen,round0',NULL,NULL,'Qwen3-8B-GGUF','Sin product with cos correction to highlight balanced prime zeros.','2026-12-01T04:31:05','2026-12-01T04:31:05');
+INSERT INTO "formulas" VALUES(1475,'q-proth-prime-odd-part-sieve','Q Proth Prime Odd-Part Sieve','product','qwen','\frac{\sin(\pi z)\left(\prod_{n=1}^{\lfloor x\rfloor}\prod_{k=1}^{2n}\left(1-\frac{z-1/2}{(2n+1)k}\right)\right)}{(z-2)\left(\prod_{k=2}^{\lfloor x\rfloor-1}\sin\left(\frac{\pi z}{k}\right)\right)\left(\prod_{n=1}^{\lfloor x\rfloor}\prod_{k=1}^{2n}\left(1-\frac{z-1}{(2n+1)k}\right)\right)}','sin(pi*z)*Product(1 - (z - 1/2)/(k*(2*n + 1)), (k, 1, 2*n), (n, 1, floor(x)))/((z - 2)*Product(sin(pi*z/k), (k, 2, floor(x) - 1))*Product(1 - (z - 1)/(k*(2*n + 1)), (k, 1, 2*n), (n, 1, floor(x))))','def q_proth_prime_odd_part_sieve_vec(Z, X, Y):
+    return _div(_prod(lambda k: _prod(lambda n: 1 - _div((Z - 1/2), k * (1 + (2 * n))), 1, np.floor(X)), 1, (2 * n)) * np.sin(np.pi * Z), (Z - 2) * _prod(lambda k: np.sin(_div(np.pi * Z, k)), 2, (np.floor(X) - 1)) * _prod(lambda k: _prod(lambda n: 1 - _div((Z - 1), k * (1 + (2 * n))), 1, np.floor(X)), 1, (2 * n)))
+','    # -----------------------------------------------------------------------------------------------------------------
+    def q_proth_prime_odd_part_sieve(self, z, Normalize_type):
+        """
+        Q Proth Prime Odd-Part Sieve
+        f(z) = \frac{\sin{\left(\pi z \right)} \prod_{\substack{1 \leq k \leq 2 n\\1 \leq n \leq \left\lfloor{x}\right\rfloor}} \left(1 - \frac{z - \frac{1}{2}}{k \left(2 n + 1\right)}\right)}{\left(z - 2\right) \left(\prod_{k=2}^{\left\lfloor{x}\right\rfloor - 1} \sin{\left(\frac{\pi z}{k} \right)}\right) \prod_{\substack{1 \leq k \leq 2 n\\1 \leq n \leq \left\lfloor{x}\right\rfloor}} \left(1 - \frac{z - 1}{k \left(2 n + 1\right)}\right)}
+        Args:
+            z (complex): A complex number to evaluate.
+            Normalize_type (str): ''Y'' divides the result by gamma(result).
+        Returns:
+            (float): f(z).
+        """
+        z_real = np.real(z)
+        z_imag = np.imag(z)
+
+        result = _div(np.prod([np.prod([1 - _div(((z_real + 1j * z_imag) - 1/2), k * (1 + (2 * n))) for n in range(1, int(z_real) + 1)]) for k in range(1, int((2 * n)) + 1)]) * np.sin(math.pi * (z_real + 1j * z_imag)), ((z_real + 1j * z_imag) - 2) * np.prod([np.sin(_div(math.pi * (z_real + 1j * z_imag), k)) for k in range(2, int((int(z_real) - 1)) + 1)]) * np.prod([np.prod([1 - _div(((z_real + 1j * z_imag) - 1), k * (1 + (2 * n))) for n in range(1, int(z_real) + 1)]) for k in range(1, int((2 * n)) + 1)]))
+
+        if Normalize_type == ''Y'':
+            result = result / scipy.special.gamma(result)
+
+        return result
+','[]','{"N": {}, "Y": {}}',NULL,NULL,'broken','qwen,round0',NULL,NULL,'chat','evaluation: name ''n'' is not defined','2026-12-01T04:31:55','2026-12-01T04:31:55');
 CREATE TABLE hypotheses (
   id INTEGER PRIMARY KEY, statement TEXT, predictions TEXT, evidence TEXT DEFAULT '', status TEXT DEFAULT 'open',
   results TEXT, created TEXT, updated TEXT);
@@ -42703,6 +42726,7 @@ INSERT INTO "hypotheses" VALUES(979,'[r0] ZeroAtAlmost3: zero_at:almost_prime_3'
 INSERT INTO "hypotheses" VALUES(980,'[r0] ZeroAtPrimePowers: zero_at:prime_powers','[{"formula": "1473", "expect": "zero_at:prime_powers", "points": "2:60", "name": "Q ZeroAtPrimePowers"}]','','refuted','[{"formula": "1473", "expect": "zero_at:prime_powers", "points": "2:60", "name": "Q ZeroAtPrimePowers", "pass": false, "detail": "zeros at 0/25 prime_powers, and at 1 other integers [58]"}]','2026-12-01T04:31:05','2026-12-01T04:31:05');
 INSERT INTO "hypotheses" VALUES(981,'[r0] TanCosProd: zero_at:prime_powers','[{"formula": "1435", "expect": "zero_at:prime_powers", "points": "2:60", "name": "Q TripleShift"}]','','refuted','[{"formula": "1435", "expect": "zero_at:prime_powers", "points": "2:60", "name": "Q TripleShift", "pass": false, "detail": "zeros at 2/25 prime_powers, and at 2 other integers [18, 36]"}]','2026-12-01T04:31:05','2026-12-01T04:31:05');
 INSERT INTO "hypotheses" VALUES(982,'[r0] BalancedSinProd: zero_at:balanced_primes','[{"formula": "1474", "expect": "zero_at:balanced_primes", "points": "2:60", "name": "Q BalancedSinProd"}]','','refuted','[{"formula": "1474", "expect": "zero_at:balanced_primes", "points": "2:60", "name": "Q BalancedSinProd", "pass": false, "detail": "zeros at 2/2 balanced_primes, and at 57 other integers [2, 3, 4, 6, 7, 8, 9, 10]"}]','2026-12-01T04:31:06','2026-12-01T04:31:06');
+INSERT INTO "hypotheses" VALUES(983,'[r0] Proth Prime Odd-Part Sieve: zero_at:proth_primes','[{"formula": "1475", "expect": "zero_at:proth_primes", "points": "2:60", "name": "Q Proth Prime Odd-Part Sieve"}]','','open','[{"formula": "1475", "expect": "zero_at:proth_primes", "points": "2:60", "name": "Q Proth Prime Odd-Part Sieve", "pass": null, "detail": "error: name ''n'' is not defined"}]','2026-12-01T04:31:55','2026-12-01T04:31:55');
 CREATE TABLE oeis_entries (
   anum TEXT PRIMARY KEY, name TEXT, data TEXT, formula TEXT, keywords TEXT, author TEXT,
   mine INTEGER DEFAULT 0, formula_ids TEXT DEFAULT '', fetched TEXT);
